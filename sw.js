@@ -1,5 +1,5 @@
 // 自动生成，勿手改
-const VER = 'd7cf6d46';
+const VER = '10e27d39';
 const CACHE = 'flip-' + VER;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e){

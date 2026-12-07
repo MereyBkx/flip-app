@@ -191,7 +191,7 @@ function md(src){
 
 /* ---------- 卡组与随机 ---------- */
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-let deck = shuffle(CARDS.map(function(_,i){return i}));
+let deck = shuffle(CARDS.slice());   // deck 直接装卡片对象（含 .i/.p/.c/.s/.b）
 let pos = 0;
 let laps = LS.get('laps', {});          // 卡id -> 没记住次数
 let today = LS.get('today', {d:'', n:0});

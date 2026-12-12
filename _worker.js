@@ -1,4 +1,4 @@
-// 密码门（build_flip.py 自动生成）：密码在 Cloudflare Pages 环境变量 FLIP_PASSWORD 里
+// 密码门（build_flip.py 自动生成）：密码在 Cloudflare 环境变量 FLIP_PASSWORD 里
 const COOKIE = 'flip_auth';
 const DUR = 30 * 24 * 3600;                     // 登录保持 30 天
 
@@ -43,7 +43,7 @@ export default {
       }
     }
     if(!pass){
-      return page('未配置密码：Pages 控制台 → Settings → Environment variables 添加 FLIP_PASSWORD 后 Redeploy');
+      return page('未配置密码：Cloudflare 控制台 → Settings → Variables and Secrets 添加 FLIP_PASSWORD 后重新部署');
     }
     const url = new URL(request.url);
     if(request.method === 'POST' && url.pathname === '/__login'){

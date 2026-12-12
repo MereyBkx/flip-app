@@ -110,7 +110,17 @@ MathJax = {
 };
 </script>
 <script async src="vendor/mathjax/tex-mml-chtml.js"></script>
-</head>
+<style>
+/* [flip-app 注入] 手机 iframe 适配：侧栏 320px 会把正文挤没 → 窄屏隐藏，导航靠正文滚动 + 顶部搜索 */
+@media (max-width:900px){
+  nav{display:none!important}
+  main{padding:16px 12px!important}
+  header{padding:8px 10px!important;gap:8px!important}
+  header h1{flex:none;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header input{min-width:90px!important}
+  header button{padding:5px 8px!important;font-size:12px!important}
+}
+</style></head>
 <body>
 <div id="progress"></div>
 <header>

@@ -37,6 +37,25 @@ git push -u origin main
 # 5. iPhone Safari 打开上面的网址 → 分享 → 添加到主屏幕
 ```
 
+## 改为私有访问（Cloudflare Pages + 密码门，免费）
+
+GitHub Pages 只能公网可达。要"只有我能看"，把部署换到 Cloudflare Pages 并用 `_worker.js` 密码门
+（`build_flip.py` 自动生成，密码放环境变量、不进 git；GitHub Pages 上该文件不执行、无害）：
+
+1. **GitHub 仓库转私有**：仓库 Settings → Danger Zone → Change visibility → Make private
+   （免费账号私有仓库没有 Pages，旧公网 URL 立即下线）
+2. **Cloudflare Pages 接管部署**：dash.cloudflare.com → Workers & Pages → Create → Pages →
+   Connect to Git → 授权并选中该私有仓库 → Project name 用无意义词（决定 `xxx.pages.dev` 域名）、
+   Production branch `main`、Framework preset `None`、Build command 留空、
+   Build output directory `/` → Save and Deploy
+3. **设密码**：Pages 项目 → Settings → Environment variables → 添加 `FLIP_PASSWORD`
+   （Production 和 Preview 都要）→ Deployments 里最新一条 → ⋯ → Redeploy（让环境变量生效）
+4. **iPhone**：Safari 打开 `https://xxx.pages.dev` → 输密码 → 分享 → 添加到主屏幕；
+   登录保持 30 天（HttpOnly 签名 cookie），过期重输一次
+
+以后更新流程不变（`python build_flip.py` → `git -C flip-app push`），Cloudflare 检测到 push 自动重新部署；
+PWA 离线不受密码门影响（SW cache-first，离线不走网络）。
+
 > 注意：Public 仓库公网可达，仓库名用无意义名字即可（如 flip-notes-42）。
 > 若完全不想公开，可改用 Cloudflare Pages（免费、支持访问策略）或 iOS 的 Documents App 本地打开。
 

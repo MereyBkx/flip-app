@@ -109,8 +109,7 @@ MathJax = {
 };
 </script>
 <script async src="vendor/mathjax/tex-mml-chtml.js"></script>
-<style>
-/* [flip-app 注入] 手机 iframe 适配：侧栏 320px 会把正文挤没 → 窄屏隐藏，导航靠正文滚动 + 顶部搜索 */
+<style>/* [flip-app 注入] 手机 iframe 适配：侧栏 320px 会把正文挤没 → 窄屏隐藏，导航靠正文滚动 + 顶部搜索 */
 @media (max-width:900px){
   nav{display:none!important}
   main{padding:16px 12px!important}
@@ -119,7 +118,27 @@ MathJax = {
   header input{min-width:90px!important}
   header button{padding:5px 8px!important;font-size:12px!important}
 }
-</style></head>
+/* [flip-app 注入] 字号缩放：外壳 A−/A+ 设置 --dfs（默认 1）；本规则在源 <style> 之后、同特异性后者胜 */
+body{font-size:calc(16px*var(--dfs,1))}
+details summary{font-size:calc(15px*var(--dfs,1))}
+pre{font-size:calc(13px*var(--dfs,1))}
+p code,li code{font-size:calc(13px*var(--dfs,1))}
+table{font-size:calc(14px*var(--dfs,1))}
+/* [flip-app 注入] 夜间模式：外壳 ◐ 切换 html.docdark */
+html.docdark{--bg:#14161f;--panel:#1b1e29;--text:#d8dbe4;--dim:#8f94a3;--code-bg:#20242e;--border:#2b303e;--hover:#242938;color-scheme:dark}
+html.docdark ::-webkit-scrollbar-thumb{background:#3a4152}
+html.docdark main>details:hover{border-color:#3a4152}
+html.docdark tr:nth-child(even) td{background:#191c26}
+html.docdark p code,html.docdark li code{color:#ff9494}
+html.docdark nav a.new::after{color:#ff6b6b}
+html.docdark .badge.easy{background:#17301f}
+html.docdark .badge.medium{background:#33290e}
+html.docdark .badge.hard{background:#3a1717}
+html.docdark .badge.new{background:#3a1717}
+html.docdark .badge.variant{background:#241f3d}
+html.docdark{--accent:#4d9fff}
+</style>
+</head>
 <body>
 <div id="progress"></div>
 <header>

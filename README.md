@@ -6,6 +6,8 @@
 生成一个单文件网页 APP：**完全随机**出卡（看过的可重复出现）、点"下一张"继续、
 "没记住"隔 3-5 张插队重访、"上一题"回看历史、深色模式、字号调节。
 章节长内容在卡内滚动。iPhone Safari 打开一次后"添加到主屏幕"，即全屏离线使用，体验同原生 APP。
+启动页另有 **🧩 LeetCode 题解** / **⚡ LeetGPU 算子题** 两个文档入口：iframe 加载整本
+刷题笔记 HTML（目录导航 + 全文搜索 + MathJax 公式），全部资源离线可用。
 
 ## 文件
 
@@ -15,6 +17,9 @@
 | `sw.js` | Service Worker，离线缓存 + 部署后自动更新 |
 | `manifest.webmanifest` | PWA 清单 |
 | `icon-180/192/512.png` | 主屏幕图标（三层卡片堆叠） |
+| `leetcode.html` + `leetcode-chunks/` + `leetcode-search-index.json` | LeetCode 题解整本（由 build-leetcode-views.py 产物拷入） |
+| `leetgpu.html` + `leetgpu-chunks/` + `leetgpu-search-index.json` | LeetGPU 算子题整本（由 build-leetgpu-views.py 产物拷入） |
+| `vendor/mathjax/tex-mml-chtml.js` | 两本文档共用的本地 MathJax（公式渲染，不用 CDN） |
 
 ## 首次部署（GitHub Pages，约 3 分钟）
 

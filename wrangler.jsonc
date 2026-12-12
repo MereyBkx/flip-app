@@ -1,8 +1,9 @@
 {
   // Cloudflare Workers Static Assets 部署配置（build_flip.py 自动生成）
   // run_worker_first=true：所有请求先进 _worker.js 密码门，cookie 有效才放行静态资源
+  // binding=ASSETS：门卫代码里 env.ASSETS.fetch() 取静态资源用的绑定（缺了报 run_worker_first without binding）
   "name": "flip-app",
   "main": "_worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./", "run_worker_first": true }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": true }
 }

@@ -3,104 +3,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LeetGPU 算子题刷题笔记 · leetgpu</title>
 <style>
-:root{
-  --bg:#ffffff; --panel:#f5f5f7; --text:#1d1d1f; --dim:#6e6e73;
-  --accent:#76b900; --code-bg:#f6f8fa; --border:#d2d2d7; --hover:#f2f7e8;
-  --easy:#1a7f37; --medium:#b08800; --hard:#cf222e; --type:#586069;
-}
+:root{--bg:#fff;--panel:#f5f5f7;--text:#1d1d1f;--dim:#6e6e73;--accent:#0066cc;
+  --code-bg:#f6f8fa;--border:#d2d2d7;--hover:#eef2f8;
+  --easy:#1a7f37;--medium:#b08800;--hard:#cf222e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
-  line-height:1.8;font-size:16px}
+  line-height:1.8;font-size:15.5px}
 header{position:sticky;top:0;z-index:10;background:var(--panel);
   border-bottom:1px solid var(--border);padding:10px 16px;
   display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:16px;margin:0;font-weight:600}
-header input{flex:1;min-width:180px;padding:7px 10px;border-radius:6px;
+header input{flex:1;min-width:160px;padding:7px 10px;border-radius:6px;
   border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px}
-header input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(118,185,0,.15)}
-header button{padding:6px 12px;border:1px solid var(--border);
-  background:var(--bg);color:var(--text);border-radius:6px;cursor:pointer;font-size:13px}
-header button:hover{border-color:var(--accent);color:var(--accent);background:var(--hover)}
-#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:20;transition:width .15s}
-.layout{display:flex;align-items:flex-start}
-nav{position:sticky;top:54px;width:320px;max-height:calc(100vh - 54px);
-  overflow-y:auto;padding:12px;border-right:1px solid var(--border);flex-shrink:0}
-nav{transition:width .22s ease}
-.nav-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.nav-head .nh-ico{font-size:15px;flex-shrink:0}
-.nav-head .nh-t{flex:1;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-#btnFold{flex-shrink:0;width:26px;height:26px;border:1px solid var(--border);background:var(--bg);color:var(--dim);border-radius:7px;cursor:pointer;font-size:13px;line-height:1;padding:0;transition:border-color .15s,color .15s,background .15s}
-#btnFold:hover{border-color:var(--accent);color:var(--accent);background:var(--hover)}
-nav.mini{width:52px;overflow:hidden;padding:12px 6px}
-nav.mini .nav-title,nav.mini a{display:none}
-nav.mini .nav-head{flex-direction:column;gap:8px;align-items:center;margin-bottom:12px}
-nav.mini .nh-t{display:none}
-nav .nav-title{font-size:12px;color:var(--dim);text-transform:uppercase;margin:4px 0 8px;letter-spacing:.5px}
-nav a{display:block;color:var(--text);text-decoration:none;padding:5px 8px;
-  border-radius:5px;font-size:13px;line-height:1.4}
-nav a:hover{background:var(--hover)}
-nav a .num{color:var(--accent);font-weight:600;margin-right:6px;font-size:12px}
-nav a.dim{opacity:.3}
+header input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,102,204,.15)}
+header button{padding:6px 12px;border:1px solid var(--border);background:var(--bg);
+  color:var(--text);border-radius:6px;cursor:pointer;font-size:13px}
+header button:hover{border-color:var(--accent);color:var(--accent)}
+body.no-nav nav{display:none}
+.layout{display:flex;align-items:stretch}
+nav{position:sticky;top:54px;width:318px;max-height:calc(100vh - 54px);
+  overflow-y:auto;padding:12px;border-right:1px solid var(--border);flex-shrink:0;
+  scrollbar-width:thin}
+nav .nav-title{font-size:12px;color:var(--dim);text-transform:uppercase;
+  margin:2px 0 8px;letter-spacing:.5px}
+nav details.ch{margin:2px 0}
+nav details.ch>summary{cursor:pointer;font-size:13px;font-weight:700;padding:6px 8px;
+  border-radius:6px;list-style:none;color:#fff;
+  background:linear-gradient(90deg,#1d4e6b,#2a6d94)}
+nav details.ch>summary::-webkit-details-marker{display:none}
+nav details.ch>summary::before{content:"▸ ";color:#ffd98a}
+nav details.ch[open]>summary::before{content:"▾ "}
+nav a.sub{display:block;color:#0a7d33;text-decoration:none;font-weight:700;padding:5px 8px 3px 12px;font-size:12.6px;border-left:3px solid #35a35a;margin:4px 0 1px}
+nav a.sub:hover{background:#e8f5ee}
+nav a.seg{display:block;color:#43505c;text-decoration:none;padding:4px 8px 4px 18px;
+  border-radius:5px;font-size:12.4px;line-height:1.45}
+nav a.seg:hover{background:var(--hover);color:var(--text)}
+nav a.seg::before{content:"· ";color:#8aa0b4;font-weight:700}
+nav a.dim{opacity:.25}
 nav a.match{background:var(--hover);box-shadow:inset 2px 0 var(--accent)}
-nav a.group{color:var(--type);font-size:11px;text-transform:uppercase;letter-spacing:.5px;
-  margin-top:10px;pointer-events:none;font-weight:600;border-top:1px solid var(--border);padding-top:8px}
-nav a:first-child.group{border-top:none;padding-top:0}
-main{flex:1;padding:20px 44px;min-width:0}
-details{margin:14px 0;border:1px solid var(--border);border-radius:8px;
-  background:var(--panel);overflow:hidden}
-details.type{background:transparent;border-color:transparent}
-details summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:15px;
-  list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"▶ ";color:var(--accent);display:inline-block;
-  transition:transform .15s;font-size:11px}
-details[open] summary::before{transform:rotate(90deg)}
-details .meta{font-size:12px;color:var(--dim);margin:0 16px 8px}
-details .body{padding:0 16px 16px}
-details .body h1,details .body h2,details .body h3,details .body h4{margin-top:8px}
-details.type > .body{padding:0 16px}
-pre{background:var(--code-bg);padding:12px;border-radius:6px;overflow-x:auto;
-  font-size:13px;line-height:1.5;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
-  border:1px solid var(--border)}
+nav a .num{color:var(--accent);font-weight:600;margin-right:4px;font-size:11.5px}
+nav a .badge{font-size:10px;padding:0 4px}
+main{flex:1;padding:18px 40px;min-width:0}
+main>h2.ch-h{scroll-margin-top:70px;font-size:21px;border-bottom:2px solid var(--accent);
+  padding-bottom:8px;margin:34px 0 6px}
+main>h2.intro{scroll-margin-top:70px;color:var(--dim);font-weight:400;font-size:15px;margin:0 0 10px}
+details.seg{margin:12px 0;border:1px solid var(--border);border-radius:9px;
+  background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+details.seg>summary{cursor:pointer;padding:11px 16px;font-weight:600;font-size:15px;
+  list-style:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+details.seg>summary::-webkit-details-marker{display:none}
+details.seg>summary::before{content:"▶";color:var(--accent);font-size:10px;
+  transition:transform .15s}
+details.seg[open]>summary::before{transform:rotate(90deg)}
+details.seg .meta{font-size:12px;color:var(--dim);margin:0 16px 8px}
+details.seg .body{padding:2px 18px 14px}
+details.seg .body h1,details.seg .body h2,details.seg .body h3,details.seg .body h4{margin-top:8px}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow-x:auto;
+  font-size:13px;line-height:1.5;
+  font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;border:1px solid var(--border)}
 code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace}
-p code,li code{background:var(--code-bg);padding:1px 5px;border-radius:4px;font-size:13px;color:#c7254e}
-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;background:var(--bg)}
-th,td{border:1px solid var(--border);padding:6px 10px;text-align:left}
-th{background:var(--panel)}
-blockquote{border-left:3px solid var(--accent);margin:8px 0;padding:4px 12px;color:var(--dim);background:var(--hover)}
+p code,li code,td code{background:var(--code-bg);padding:1px 5px;border-radius:4px;
+  font-size:13px;color:#c7254e}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.8px;background:var(--bg)}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+tr:nth-child(even) td{background:#fafbfd}
+tbody tr:hover td{background:var(--hover)}
+blockquote{border-left:3px solid var(--accent);margin:8px 0;padding:4px 12px;
+  color:var(--dim);background:var(--hover)}
 hr{border:none;border-top:1px solid var(--border);margin:16px 0}
-.badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600;margin-left:6px}
+h4{margin:14px 0 6px}
+.badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600;margin-left:4px}
 .badge.easy{background:#dcfce7;color:var(--easy)}
 .badge.medium{background:#fef9c3;color:var(--medium)}
 .badge.hard{background:#fee2e2;color:var(--hard)}
-.badge.tier{background:#eef7dd;color:#4a7c00;font-weight:700}
-.badge.t0{background:#fee2e2;color:#cf222e;font-weight:700}
-.badge.t1{background:#ffedd5;color:#c2410c;font-weight:700}
-.badge.t2{background:#dbeafe;color:#1d4ed8;font-weight:700}
-.badge.t3{background:#e5e7eb;color:#4b5563;font-weight:700}
-footer{text-align:center;color:var(--dim);font-size:12px;padding:20px}
-/* ===== elegance pass ===== */
+.badge.tier{background:#e3edff;color:#1d4ed8;font-weight:700}
+.badge.t0{background:#ffe1e1;color:#b3261e;font-weight:700}
+.badge.t1{background:#ffedd6;color:#9a5b00;font-weight:700}
+.badge.t2{background:#e3edff;color:#1d4ed8;font-weight:700}
+.badge.t3{background:#ececec;color:#555;font-weight:700}
+mjx-container[jax="CHTML"][display="false"]{font-size:98%!important;padding:0 1px}
+mjx-container[jax="CHTML"][display="true"]{margin:1.2em 0!important;padding:10px 16px;
+  background:#fafbfe;border-left:3px solid var(--accent);border-radius:6px;overflow-x:auto}
+footer{text-align:center;color:var(--dim);font-size:12px;padding:22px}
 html{scroll-behavior:smooth}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:rgba(0,102,204,.18)}
 ::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#c8cdd8;border-radius:6px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb{background:#c8cdd8;border-radius:6px}
 ::-webkit-scrollbar-thumb:hover{background:#aab1c0}
-nav a{transition:background .12s,color .12s}
-main>details{box-shadow:0 1px 3px rgba(16,24,40,.05);transition:border-color .15s}
-main>details:hover{border-color:#b8c2d4}
-details summary{transition:color .12s}
-details summary:hover{color:var(--accent)}
 table{border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-tr:nth-child(even) td{background:#fafbfd}
-tbody tr:hover td{background:var(--hover)}
-pre{border-radius:10px}
 blockquote{border-radius:0 8px 8px 0}
+details.seg>summary:hover{color:var(--accent)}
 h2{scroll-margin-top:70px}
-
-@media(max-width:760px){nav{display:none}main{padding:12px}}
 </style>
 <script>
 MathJax = {
@@ -137,116 +133,124 @@ html.docdark .badge.medium{background:#33290e}
 html.docdark .badge.hard{background:#3a1717}
 html.docdark .badge.new{background:#3a1717}
 html.docdark .badge.variant{background:#241f3d}
-html.docdark{--accent:#93d54a}
+html.docdark{--accent:#4d9fff}
 </style>
 </head>
 <body>
-<div id="progress"></div>
 <header>
-  <h1>🔥 LeetGPU 算子刷题笔记</h1>
+  <h1>⚡ LeetGPU 算子刷题笔记</h1>
   <input id="search" type="search" placeholder="搜索题目/难度区（标题+正文）回车跳转…" autocomplete="off">
-  <button id="btnOpen">展开全部</button>
-  <button id="btnClose">折叠全部</button>
-  <span style="font-size:12px;color:var(--dim)">已展开 <span id="count">0/84</span> · 78 题</span>
+  <button id="btnOpen">展开全部题</button>
+  <button id="btnClose">折叠全部题</button>
+  <button id="navOpen">展开目录</button>
+  <button id="navClose">折叠目录</button>
+  <button id="navToggle">◀ 收起目录</button>
+  <button id="btnTop">↑ 顶部</button>
+  <span style="font-size:12px;color:var(--dim)">已展开 <span id="count">0/78</span> · 6 个难度区 · 78 题</span>
 </header>
 <div class="layout">
 <nav>
-  <div class="nav-head"><span class="nh-ico">⚡</span><span class="nh-t">目录</span><button id="btnFold" title="收起/展开目录">«</button></div>
-<div class="nav-title">点击跳转 · 46 题</div>
-<a class="group">阶段1：GPU 心智模型（地基中的地基 · 4 题）（4题）</a>
-<a href="#type-1" data-i="0" class="type"><span class="num">S1</span>GPU 心智模型（地基中的地基 · 4 题） · 概览</a>
-<a href="#prob-1-LG01" data-i="1"><span class="num">LG01</span>Vector Addition <span class="badge easy">Easy</span> <span class="badge t0">T0</span></a>
-<a href="#prob-1-LG02" data-i="2"><span class="num">LG02</span>Matrix Copy <span class="badge easy">Easy</span> <span class="badge t3">T3</span></a>
-<a href="#prob-1-LG04" data-i="3"><span class="num">LG04</span>Matrix Transpose <span class="badge easy">Easy</span> <span class="badge t0">T0</span></a>
-<a href="#prob-1-LG08" data-i="4"><span class="num">LG08</span>Dot Product <span class="badge medium">Medium</span> <span class="badge t0">T0</span></a>
-<a class="group">阶段2：并行算法原语（Reduction → Scan 主线 · 5 题）（5题）</a>
-<a href="#type-2" data-i="5" class="type"><span class="num">S2</span>并行算法原语（Reduction → Scan 主线 · 5 题） · 概览</a>
-<a href="#prob-2-LG07" data-i="6"><span class="num">LG07</span>Reduction <span class="badge medium">Medium</span> <span class="badge t0">T0</span></a>
-<a href="#prob-2-LG32" data-i="7"><span class="num">LG32</span>Prefix Sum / Scan <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-2-LG34" data-i="8"><span class="num">LG34</span>Segmented Exclusive Prefix Sum <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-2-LG35" data-i="9"><span class="num">LG35</span>Stream Compaction <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-2-LG63" data-i="10"><span class="num">LG63</span>GAE Reverse Scan <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a class="group">阶段3：数学运算与 Roofline 意识（GEMV → GEMM · 8 题）（8题）</a>
-<a href="#type-3" data-i="11" class="type"><span class="num">S3</span>数学运算与 Roofline 意识（GEMV → GEMM · 8 题） · 概览</a>
-<a href="#prob-3-LG36" data-i="12"><span class="num">LG36</span>GEMV <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-3-LG06" data-i="13"><span class="num">LG06</span>Matrix Multiplication <span class="badge easy">Easy</span> <span class="badge t0">T0</span></a>
-<a href="#prob-3-LG11" data-i="14"><span class="num">LG11</span>GEMM (FP16) <span class="badge medium">Medium</span> <span class="badge t0">T0</span></a>
-<a href="#prob-3-LG13" data-i="15"><span class="num">LG13</span>Batched Matrix Multiplication <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-3-LG56" data-i="16"><span class="num">LG56</span>Grouped GEMM <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-3-LG57" data-i="17"><span class="num">LG57</span>FP8 Block-Scaled GEMM <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
-<a href="#prob-3-LG58" data-i="18"><span class="num">LG58</span>FP4 MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-3-LG59" data-i="19"><span class="num">LG59</span>Multi-LoRA Batched Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a class="group">阶段4：归一化与位置编码（LLM 前置组件 · 11 题）（11题）</a>
-<a href="#type-4" data-i="20" class="type"><span class="num">S4</span>归一化与位置编码（LLM 前置组件 · 11 题） · 概览</a>
-<a href="#prob-4-LG03" data-i="21"><span class="num">LG03</span>ReLU Activation <span class="badge easy">Easy</span> <span class="badge t2">T2</span></a>
-<a href="#prob-4-LG17" data-i="22"><span class="num">LG17</span>GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-4-LG33" data-i="23"><span class="num">LG33</span>SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-4-LG09" data-i="24"><span class="num">LG09</span>Softmax <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-4-LG27" data-i="25"><span class="num">LG27</span>Layer Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-4-LG10" data-i="26"><span class="num">LG10</span>RMS Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-4-LG16" data-i="27"><span class="num">LG16</span>Rotary Positional Embedding <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-4-LG55" data-i="28"><span class="num">LG55</span>Attention with Linear Biases <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-4-LG77" data-i="29"><span class="num">LG77</span>Token Embedding Layer <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-4-LG72" data-i="30"><span class="num">LG72</span>RMSNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-4-LG73" data-i="31"><span class="num">LG73</span>LayerNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a class="group">阶段5：Attention 主线（朴素 → Flash · 14 题）（14题）</a>
-<a href="#type-5" data-i="32" class="type"><span class="num">S5</span>Attention 主线（朴素 → Flash · 14 题） · 概览</a>
-<a href="#prob-5-LG15" data-i="33"><span class="num">LG15</span>Softmax Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-5-LG28" data-i="34"><span class="num">LG28</span>Multi-Head Self-Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
-<a href="#prob-5-LG37" data-i="35"><span class="num">LG37</span>Grouped Query Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG30" data-i="36"><span class="num">LG30</span>Fused QKV + RoPE + KV Cache <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG29" data-i="37"><span class="num">LG29</span>Sliding Window Self-Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG47" data-i="38"><span class="num">LG47</span>Paged Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-5-LG48" data-i="39"><span class="num">LG48</span>Flash Decoding Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
-<a href="#prob-5-LG49" data-i="40"><span class="num">LG49</span>Split-KV Attention Reduction <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG50" data-i="41"><span class="num">LG50</span>Paged Chunked Prefill Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG51" data-i="42"><span class="num">LG51</span>Multi-Head Latent Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
-<a href="#prob-5-LG52" data-i="43"><span class="num">LG52</span>Kimi Delta Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG53" data-i="44"><span class="num">LG53</span>Shared Prefix Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG54" data-i="45"><span class="num">LG54</span>Speculative Tree Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-5-LG71" data-i="46"><span class="num">LG71</span>Softmax Attention Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a class="group">阶段6：融合、量化与进阶模式（按岗位取舍 · 36 题）（36题）</a>
-<a href="#type-6" data-i="47" class="type"><span class="num">S6</span>融合、量化与进阶模式（按岗位取舍 · 36 题） · 概览</a>
-<a href="#prob-6-LG18" data-i="48"><span class="num">LG18</span>Swish-Gated Linear Unit <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG19" data-i="49"><span class="num">LG19</span>LoRA Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG39" data-i="50"><span class="num">LG39</span>Weight Dequantization <span class="badge easy">Easy</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG38" data-i="51"><span class="num">LG38</span>INT4 Weight-Only Quantized MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG12" data-i="52"><span class="num">LG12</span>INT8 Quantized MatMul <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG40" data-i="53"><span class="num">LG40</span>INT8 KV Cache Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG23" data-i="54"><span class="num">LG23</span>Top-K Selection <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG42" data-i="55"><span class="num">LG42</span>Top-p Sampling <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG26" data-i="56"><span class="num">LG26</span>Batch Normalization <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG05" data-i="57"><span class="num">LG05</span>1D Convolution <span class="badge easy">Easy</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG20" data-i="58"><span class="num">LG20</span>2D Convolution <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG21" data-i="59"><span class="num">LG21</span>Histogramming <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG22" data-i="60"><span class="num">LG22</span>Sorting <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG14" data-i="61"><span class="num">LG14</span>Sparse Matrix-Vector Multiplication <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG24" data-i="62"><span class="num">LG24</span>Mean Squared Error <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG25" data-i="63"><span class="num">LG25</span>Categorical Cross-Entropy Loss <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG31" data-i="64"><span class="num">LG31</span>GPT-2 (120M) Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG41" data-i="65"><span class="num">LG41</span>Llama Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG43" data-i="66"><span class="num">LG43</span>MoE Top-K Gating <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG44" data-i="67"><span class="num">LG44</span>Speculative Decoding Verification <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG45" data-i="68"><span class="num">LG45</span>Linear Self-Attention <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG46" data-i="69"><span class="num">LG46</span>SSM Selective Scan <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG64" data-i="70"><span class="num">LG64</span>Fused Linear Cross-Entropy <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
-<a href="#prob-6-LG65" data-i="71"><span class="num">LG65</span>Fused Residual Add + RMSNorm <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-6-LG66" data-i="72"><span class="num">LG66</span>Fused LayerNorm + Linear + GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG67" data-i="73"><span class="num">LG67</span>Fused Gate-Up + SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG68" data-i="74"><span class="num">LG68</span>RMSNorm + W8A8 Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG69" data-i="75"><span class="num">LG69</span>Fused Logit Penalties <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
-<a href="#prob-6-LG70" data-i="76"><span class="num">LG70</span>Fused MoE-SwiGLU <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
-<a href="#prob-6-LG60" data-i="77"><span class="num">LG60</span>PPO Clipped Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG61" data-i="78"><span class="num">LG61</span>DPO Sequence Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG62" data-i="79"><span class="num">LG62</span>GRPO Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG74" data-i="80"><span class="num">LG74</span>Fused AdamW <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
-<a href="#prob-6-LG75" data-i="81"><span class="num">LG75</span>Muon Optimizer <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG76" data-i="82"><span class="num">LG76</span>MoE Expert Weight Gradient <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
-<a href="#prob-6-LG78" data-i="83"><span class="num">LG78</span>MoE Token Dispatch <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<div class="nav-title">6 个难度区 / 78 题</div>
+<details class="ch" open><summary id="n-type-1">阶段1：GPU 心智模型（地基中的地基 · 4 题）（4 题）</summary>
+<a class="sub" href="#type-1" data-i="0"><span class="num">S1</span>GPU 心智模型（地基中的地基 · 4 题） · 概览</a>
+<a class="seg" href="#prob-1-LG01" data-i="1"><span class="num">LG01</span>Vector Addition <span class="badge easy">Easy</span> <span class="badge t0">T0</span></a>
+<a class="seg" href="#prob-1-LG02" data-i="2"><span class="num">LG02</span>Matrix Copy <span class="badge easy">Easy</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-1-LG04" data-i="3"><span class="num">LG04</span>Matrix Transpose <span class="badge easy">Easy</span> <span class="badge t0">T0</span></a>
+<a class="seg" href="#prob-1-LG08" data-i="4"><span class="num">LG08</span>Dot Product <span class="badge medium">Medium</span> <span class="badge t0">T0</span></a>
+</details>
+<details class="ch" open><summary id="n-type-2">阶段2：并行算法原语（Reduction → Scan 主线 · 5 题）（5 题）</summary>
+<a class="sub" href="#type-2" data-i="5"><span class="num">S2</span>并行算法原语（Reduction → Scan 主线 · 5 题） · 概览</a>
+<a class="seg" href="#prob-2-LG07" data-i="6"><span class="num">LG07</span>Reduction <span class="badge medium">Medium</span> <span class="badge t0">T0</span></a>
+<a class="seg" href="#prob-2-LG32" data-i="7"><span class="num">LG32</span>Prefix Sum / Scan <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-2-LG34" data-i="8"><span class="num">LG34</span>Segmented Exclusive Prefix Sum <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-2-LG35" data-i="9"><span class="num">LG35</span>Stream Compaction <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-2-LG63" data-i="10"><span class="num">LG63</span>GAE Reverse Scan <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+</details>
+<details class="ch" open><summary id="n-type-3">阶段3：数学运算与 Roofline 意识（GEMV → GEMM · 8 题）（8 题）</summary>
+<a class="sub" href="#type-3" data-i="11"><span class="num">S3</span>数学运算与 Roofline 意识（GEMV → GEMM · 8 题） · 概览</a>
+<a class="seg" href="#prob-3-LG36" data-i="12"><span class="num">LG36</span>GEMV <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-3-LG06" data-i="13"><span class="num">LG06</span>Matrix Multiplication <span class="badge easy">Easy</span> <span class="badge t0">T0</span></a>
+<a class="seg" href="#prob-3-LG11" data-i="14"><span class="num">LG11</span>GEMM (FP16) <span class="badge medium">Medium</span> <span class="badge t0">T0</span></a>
+<a class="seg" href="#prob-3-LG13" data-i="15"><span class="num">LG13</span>Batched Matrix Multiplication <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-3-LG56" data-i="16"><span class="num">LG56</span>Grouped GEMM <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-3-LG57" data-i="17"><span class="num">LG57</span>FP8 Block-Scaled GEMM <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-3-LG58" data-i="18"><span class="num">LG58</span>FP4 MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-3-LG59" data-i="19"><span class="num">LG59</span>Multi-LoRA Batched Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+</details>
+<details class="ch" open><summary id="n-type-4">阶段4：归一化与位置编码（LLM 前置组件 · 11 题）（11 题）</summary>
+<a class="sub" href="#type-4" data-i="20"><span class="num">S4</span>归一化与位置编码（LLM 前置组件 · 11 题） · 概览</a>
+<a class="seg" href="#prob-4-LG03" data-i="21"><span class="num">LG03</span>ReLU Activation <span class="badge easy">Easy</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-4-LG17" data-i="22"><span class="num">LG17</span>GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-4-LG33" data-i="23"><span class="num">LG33</span>SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-4-LG09" data-i="24"><span class="num">LG09</span>Softmax <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-4-LG27" data-i="25"><span class="num">LG27</span>Layer Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-4-LG10" data-i="26"><span class="num">LG10</span>RMS Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-4-LG16" data-i="27"><span class="num">LG16</span>Rotary Positional Embedding <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-4-LG55" data-i="28"><span class="num">LG55</span>Attention with Linear Biases <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-4-LG77" data-i="29"><span class="num">LG77</span>Token Embedding Layer <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-4-LG72" data-i="30"><span class="num">LG72</span>RMSNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-4-LG73" data-i="31"><span class="num">LG73</span>LayerNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+</details>
+<details class="ch" open><summary id="n-type-5">阶段5：Attention 主线（朴素 → Flash · 14 题）（14 题）</summary>
+<a class="sub" href="#type-5" data-i="32"><span class="num">S5</span>Attention 主线（朴素 → Flash · 14 题） · 概览</a>
+<a class="seg" href="#prob-5-LG15" data-i="33"><span class="num">LG15</span>Softmax Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-5-LG28" data-i="34"><span class="num">LG28</span>Multi-Head Self-Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-5-LG37" data-i="35"><span class="num">LG37</span>Grouped Query Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG30" data-i="36"><span class="num">LG30</span>Fused QKV + RoPE + KV Cache <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG29" data-i="37"><span class="num">LG29</span>Sliding Window Self-Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG47" data-i="38"><span class="num">LG47</span>Paged Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-5-LG48" data-i="39"><span class="num">LG48</span>Flash Decoding Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-5-LG49" data-i="40"><span class="num">LG49</span>Split-KV Attention Reduction <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG50" data-i="41"><span class="num">LG50</span>Paged Chunked Prefill Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG51" data-i="42"><span class="num">LG51</span>Multi-Head Latent Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-5-LG52" data-i="43"><span class="num">LG52</span>Kimi Delta Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG53" data-i="44"><span class="num">LG53</span>Shared Prefix Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG54" data-i="45"><span class="num">LG54</span>Speculative Tree Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-5-LG71" data-i="46"><span class="num">LG71</span>Softmax Attention Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+</details>
+<details class="ch" open><summary id="n-type-6">阶段6：融合、量化与进阶模式（按岗位取舍 · 36 题）（36 题）</summary>
+<a class="sub" href="#type-6" data-i="47"><span class="num">S6</span>融合、量化与进阶模式（按岗位取舍 · 36 题） · 概览</a>
+<a class="seg" href="#prob-6-LG18" data-i="48"><span class="num">LG18</span>Swish-Gated Linear Unit <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG19" data-i="49"><span class="num">LG19</span>LoRA Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG39" data-i="50"><span class="num">LG39</span>Weight Dequantization <span class="badge easy">Easy</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG38" data-i="51"><span class="num">LG38</span>INT4 Weight-Only Quantized MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG12" data-i="52"><span class="num">LG12</span>INT8 Quantized MatMul <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG40" data-i="53"><span class="num">LG40</span>INT8 KV Cache Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG23" data-i="54"><span class="num">LG23</span>Top-K Selection <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG42" data-i="55"><span class="num">LG42</span>Top-p Sampling <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG26" data-i="56"><span class="num">LG26</span>Batch Normalization <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG05" data-i="57"><span class="num">LG05</span>1D Convolution <span class="badge easy">Easy</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG20" data-i="58"><span class="num">LG20</span>2D Convolution <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG21" data-i="59"><span class="num">LG21</span>Histogramming <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG22" data-i="60"><span class="num">LG22</span>Sorting <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG14" data-i="61"><span class="num">LG14</span>Sparse Matrix-Vector Multiplication <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG24" data-i="62"><span class="num">LG24</span>Mean Squared Error <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG25" data-i="63"><span class="num">LG25</span>Categorical Cross-Entropy Loss <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG31" data-i="64"><span class="num">LG31</span>GPT-2 (120M) Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG41" data-i="65"><span class="num">LG41</span>Llama Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG43" data-i="66"><span class="num">LG43</span>MoE Top-K Gating <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG44" data-i="67"><span class="num">LG44</span>Speculative Decoding Verification <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG45" data-i="68"><span class="num">LG45</span>Linear Self-Attention <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG46" data-i="69"><span class="num">LG46</span>SSM Selective Scan <span class="badge hard">Hard</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG64" data-i="70"><span class="num">LG64</span>Fused Linear Cross-Entropy <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-6-LG65" data-i="71"><span class="num">LG65</span>Fused Residual Add + RMSNorm <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-6-LG66" data-i="72"><span class="num">LG66</span>Fused LayerNorm + Linear + GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG67" data-i="73"><span class="num">LG67</span>Fused Gate-Up + SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG68" data-i="74"><span class="num">LG68</span>RMSNorm + W8A8 Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG69" data-i="75"><span class="num">LG69</span>Fused Logit Penalties <span class="badge medium">Medium</span> <span class="badge t3">T3</span></a>
+<a class="seg" href="#prob-6-LG70" data-i="76"><span class="num">LG70</span>Fused MoE-SwiGLU <span class="badge hard">Hard</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-6-LG60" data-i="77"><span class="num">LG60</span>PPO Clipped Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG61" data-i="78"><span class="num">LG61</span>DPO Sequence Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG62" data-i="79"><span class="num">LG62</span>GRPO Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG74" data-i="80"><span class="num">LG74</span>Fused AdamW <span class="badge medium">Medium</span> <span class="badge t1">T1</span></a>
+<a class="seg" href="#prob-6-LG75" data-i="81"><span class="num">LG75</span>Muon Optimizer <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG76" data-i="82"><span class="num">LG76</span>MoE Expert Weight Gradient <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+<a class="seg" href="#prob-6-LG78" data-i="83"><span class="num">LG78</span>MoE Token Dispatch <span class="badge medium">Medium</span> <span class="badge t2">T2</span></a>
+</details>
 </nav>
 <main>
-<h2 style="color:var(--dim);font-weight:400">点击左侧目录或下方任意段落展开 · 默认全折叠 · 内容 100% 还原 · 正文按需加载自 leetgpu-chunks/ · 正文按平台 Easy→Hard 排列，T0~T3 为面试频率层级</h2>
-<details class="type" id="type-1" data-i="0"><summary>📁 阶段1：GPU 心智模型（地基中的地基 · 4 题）（4 题）</summary><div class="body"><p><strong>阶段目标</strong>：搞懂线程索引、合并访存，以及"数据布局如何决定 Warp 的读写效率"。先不碰 Reduction 和 Scan——等本阶段跑通、能解释清楚"为什么 Transpose 需要 shared memory"之后再进阶段二。</p>
+<h2 class="intro">点击左侧目录或下方任意题目展开 · 默认全折叠 · 内容 100% 还原 · 正文按需加载自 leetgpu-chunks/ · 正文按平台 Easy→Hard 排列，T0~T3 为面试频率层级</h2>
+<h2 class="ch-h" id="type-1">阶段1：GPU 心智模型（地基中的地基 · 4 题）（4 题）</h2><p><strong>阶段目标</strong>：搞懂线程索引、合并访存，以及"数据布局如何决定 Warp 的读写效率"。先不碰 Reduction 和 Scan——等本阶段跑通、能解释清楚"为什么 Transpose 需要 shared memory"之后再进阶段二。</p>
 <p><strong>刷题顺序</strong>：LG01 → LG02 → LG04 → LG08。</p>
 <table>
 <thead>
@@ -279,12 +283,12 @@ html.docdark{--accent:#93d54a}
 </tr>
 </tbody>
 </table>
-<!-- 题解区-阶段1：逐题追加 --></div></details>
-<details id="prob-1-LG01" data-i="1"><summary><span class="num">LG01</span>Vector Addition <span class="badge easy">Easy</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T0·★★★★★｜NVIDIA/字节/谷歌必考，CUDA 的 Hello World）</span></summary><div class="meta">leetgpu-history.md:100</div><div class="body" data-c="1"></div></details>
-<details id="prob-1-LG02" data-i="2"><summary><span class="num">LG02</span>Matrix Copy <span class="badge easy">Easy</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T3·★★★☆☆｜带宽基准题，性能测量学的起点）</span></summary><div class="meta">leetgpu-history.md:212</div><div class="body" data-c="1"></div></details>
-<details id="prob-1-LG04" data-i="3"><summary><span class="num">LG04</span>Matrix Transpose <span class="badge easy">Easy</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T0·★★★★★｜coalescing 教学第一题，NVIDIA 官方示例同款｜🎯2026手撕T2·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:307</div><div class="body" data-c="1"></div></details>
-<details id="prob-1-LG08" data-i="4"><summary><span class="num">LG08</span>Dot Product <span class="badge medium">Medium</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T0·★★★★☆｜Reduction 直接应用 + 融合 GEMM 视角）</span></summary><div class="meta">leetgpu-history.md:406</div><div class="body" data-c="1"></div></details>
-<details class="type" id="type-2" data-i="5"><summary>📁 阶段2：并行算法原语（Reduction → Scan 主线 · 5 题）（5 题）</summary><div class="body"><p><strong>阶段目标</strong>：掌握 GPU 编程两个最核心的并行模式（Reduce 是"后面所有题的地基"）。<strong>先用 CUDA 写</strong>——尤其 Reduction 的 Warp shuffle 版要白板手写级；Triton 在 Reduction/Scan 上会隐藏大量线程协作细节，先用 CUDA 才能答清"并行归约到底在做什么"。</p>
+<!-- 题解区-阶段1：逐题追加 -->
+<details class="seg" id="prob-1-LG01" data-i="1"><summary><span class="num">LG01</span>Vector Addition <span class="badge easy">Easy</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T0·★★★★★｜NVIDIA/字节/谷歌必考，CUDA 的 Hello World）</span></summary><div class="meta">leetgpu-history.md:100</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-1-LG02" data-i="2"><summary><span class="num">LG02</span>Matrix Copy <span class="badge easy">Easy</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T3·★★★☆☆｜带宽基准题，性能测量学的起点）</span></summary><div class="meta">leetgpu-history.md:212</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-1-LG04" data-i="3"><summary><span class="num">LG04</span>Matrix Transpose <span class="badge easy">Easy</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T0·★★★★★｜coalescing 教学第一题，NVIDIA 官方示例同款｜🎯2026手撕T2·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:307</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-1-LG08" data-i="4"><summary><span class="num">LG08</span>Dot Product <span class="badge medium">Medium</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T0·★★★★☆｜Reduction 直接应用 + 融合 GEMM 视角）</span></summary><div class="meta">leetgpu-history.md:406</div><div class="body" data-c="1"></div></details>
+<h2 class="ch-h" id="type-2">阶段2：并行算法原语（Reduction → Scan 主线 · 5 题）（5 题）</h2><p><strong>阶段目标</strong>：掌握 GPU 编程两个最核心的并行模式（Reduce 是"后面所有题的地基"）。<strong>先用 CUDA 写</strong>——尤其 Reduction 的 Warp shuffle 版要白板手写级；Triton 在 Reduction/Scan 上会隐藏大量线程协作细节，先用 CUDA 才能答清"并行归约到底在做什么"。</p>
 <p><strong>刷题顺序</strong>：LG07 → LG32 → LG34 → LG35。</p>
 <table>
 <thead>
@@ -317,13 +321,13 @@ html.docdark{--accent:#93d54a}
 </tr>
 </tbody>
 </table>
-<!-- 题解区-阶段2：逐题追加 --></div></details>
-<details id="prob-2-LG07" data-i="6"><summary><span class="num">LG07</span>Reduction <span class="badge medium">Medium</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T0·★★★★★｜CUDA 面试第一高频，NVIDIA 优化笔记经典｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东）</span></summary><div class="meta">leetgpu-history.md:529</div><div class="body" data-c="1"></div></details>
-<details id="prob-2-LG32" data-i="7"><summary><span class="num">LG32</span>Prefix Sum / Scan <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜与 Reduction 并列的并行原语，Decoupled Look-back 深度题｜🎯2026手撕T3·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:658</div><div class="body" data-c="1"></div></details>
-<details id="prob-2-LG34" data-i="8"><summary><span class="num">LG34</span>Segmented Exclusive Prefix Sum <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜变长序列批处理的扫描地基）</span></summary><div class="meta">leetgpu-history.md:799</div><div class="body" data-c="1"></div></details>
-<details id="prob-2-LG35" data-i="9"><summary><span class="num">LG35</span>Stream Compaction <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜flag→scan→scatter 三步曲，CUB 优化经典案例）</span></summary><div class="meta">leetgpu-history.md:918</div><div class="body" data-c="1"></div></details>
-<details id="prob-2-LG63" data-i="10"><summary><span class="num">LG63</span>GAE Reverse Scan <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#110 Medium｜T2·★★★★☆｜反向折扣递推：Blelloch 之外的第二种 scan）</span></summary><div class="meta">leetgpu-history.md:1019</div><div class="body" data-c="1"></div></details>
-<details class="type" id="type-3" data-i="11"><summary>📁 阶段3：数学运算与 Roofline 意识（GEMV → GEMM · 8 题）（8 题）</summary><div class="body"><p><strong>阶段目标</strong>：建立 memory-bound vs compute-bound 的分界线意识——面试区分"会写 kernel"和"懂性能"的关键。<strong>习惯</strong>：每题估算算术强度（FLOPs/Byte），判断落在 Roofline 哪一侧；GEMV/GEMM 对照本身就是高频追问点。</p>
+<!-- 题解区-阶段2：逐题追加 -->
+<details class="seg" id="prob-2-LG07" data-i="6"><summary><span class="num">LG07</span>Reduction <span class="badge medium">Medium</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T0·★★★★★｜CUDA 面试第一高频，NVIDIA 优化笔记经典｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东）</span></summary><div class="meta">leetgpu-history.md:529</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-2-LG32" data-i="7"><summary><span class="num">LG32</span>Prefix Sum / Scan <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜与 Reduction 并列的并行原语，Decoupled Look-back 深度题｜🎯2026手撕T3·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:658</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-2-LG34" data-i="8"><summary><span class="num">LG34</span>Segmented Exclusive Prefix Sum <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜变长序列批处理的扫描地基）</span></summary><div class="meta">leetgpu-history.md:799</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-2-LG35" data-i="9"><summary><span class="num">LG35</span>Stream Compaction <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜flag→scan→scatter 三步曲，CUB 优化经典案例）</span></summary><div class="meta">leetgpu-history.md:918</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-2-LG63" data-i="10"><summary><span class="num">LG63</span>GAE Reverse Scan <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#110 Medium｜T2·★★★★☆｜反向折扣递推：Blelloch 之外的第二种 scan）</span></summary><div class="meta">leetgpu-history.md:1019</div><div class="body" data-c="1"></div></details>
+<h2 class="ch-h" id="type-3">阶段3：数学运算与 Roofline 意识（GEMV → GEMM · 8 题）（8 题）</h2><p><strong>阶段目标</strong>：建立 memory-bound vs compute-bound 的分界线意识——面试区分"会写 kernel"和"懂性能"的关键。<strong>习惯</strong>：每题估算算术强度（FLOPs/Byte），判断落在 Roofline 哪一侧；GEMV/GEMM 对照本身就是高频追问点。</p>
 <p><strong>刷题顺序</strong>：LG36 → LG06 → LG11 → LG13。</p>
 <table>
 <thead>
@@ -356,16 +360,16 @@ html.docdark{--accent:#93d54a}
 </tr>
 </tbody>
 </table>
-<!-- 题解区-阶段3：逐题追加 --></div></details>
-<details id="prob-3-LG36" data-i="12"><summary><span class="num">LG36</span>GEMV <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜memory-bound 教学题，与 GEMM 对照考 Roofline｜🎯2026手撕T2·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:1109</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG06" data-i="13"><summary><span class="num">LG06</span>Matrix Multiplication <span class="badge easy">Easy</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T0·★★★★★｜naive GEMM，一切性能讨论的起点｜🎯2026手撕T2·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:1212</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG11" data-i="14"><summary><span class="num">LG11</span>GEMM (FP16) <span class="badge medium">Medium</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T0·★★★★★｜分块复用+Tensor Core，CUDA 性能面试的珠峰｜🎯2026手撕T2·tiledGEMM·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:1345</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG13" data-i="15"><summary><span class="num">LG13</span>Batched Matrix Multiplication <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜batch 维 stride 映射 + cuBLAS 视角）</span></summary><div class="meta">leetgpu-history.md:1523</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG56" data-i="16"><summary><span class="num">LG56</span>Grouped GEMM <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#99 Medium｜T1·★★★★☆｜MoE 专家 GEMM 底座：变长组批一次 launch）</span></summary><div class="meta">leetgpu-history.md:1628</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG57" data-i="17"><summary><span class="num">LG57</span>FP8 Block-Scaled GEMM <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#140 Hard｜T1·★★★★☆｜DeepSeek 1×128 三件套的 kernel 化）</span></summary><div class="meta">leetgpu-history.md:1692</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG58" data-i="18"><summary><span class="num">LG58</span>FP4 MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#89 Hard｜T2·★★★☆☆｜NF4/E2M1：查表反量化 × GEMM 融合）</span></summary><div class="meta">leetgpu-history.md:1753</div><div class="body" data-c="1"></div></details>
-<details id="prob-3-LG59" data-i="19"><summary><span class="num">LG59</span>Multi-LoRA Batched Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#133 Medium｜T2·★★★★☆｜SGMV/BGMV：一批多 adapter 的分组 GEMV/GEMM）</span></summary><div class="meta">leetgpu-history.md:1820</div><div class="body" data-c="1"></div></details>
-<details class="type" id="type-4" data-i="20"><summary>📁 阶段4：归一化与位置编码（LLM 前置组件 · 11 题）（11 题）</summary><div class="body"><p><strong>阶段目标</strong>：进入 Attention 前，把 Transformer Block 除 Attention 外的核心组件全过。Norm 放在 GEMM 和 Attention 之间作为过渡。</p>
+<!-- 题解区-阶段3：逐题追加 -->
+<details class="seg" id="prob-3-LG36" data-i="12"><summary><span class="num">LG36</span>GEMV <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜memory-bound 教学题，与 GEMM 对照考 Roofline｜🎯2026手撕T2·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:1109</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG06" data-i="13"><summary><span class="num">LG06</span>Matrix Multiplication <span class="badge easy">Easy</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T0·★★★★★｜naive GEMM，一切性能讨论的起点｜🎯2026手撕T2·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:1212</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG11" data-i="14"><summary><span class="num">LG11</span>GEMM (FP16) <span class="badge medium">Medium</span> <span class="badge t0">T0</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T0·★★★★★｜分块复用+Tensor Core，CUDA 性能面试的珠峰｜🎯2026手撕T2·tiledGEMM·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:1345</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG13" data-i="15"><summary><span class="num">LG13</span>Batched Matrix Multiplication <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜batch 维 stride 映射 + cuBLAS 视角）</span></summary><div class="meta">leetgpu-history.md:1523</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG56" data-i="16"><summary><span class="num">LG56</span>Grouped GEMM <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#99 Medium｜T1·★★★★☆｜MoE 专家 GEMM 底座：变长组批一次 launch）</span></summary><div class="meta">leetgpu-history.md:1628</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG57" data-i="17"><summary><span class="num">LG57</span>FP8 Block-Scaled GEMM <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#140 Hard｜T1·★★★★☆｜DeepSeek 1×128 三件套的 kernel 化）</span></summary><div class="meta">leetgpu-history.md:1692</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG58" data-i="18"><summary><span class="num">LG58</span>FP4 MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#89 Hard｜T2·★★★☆☆｜NF4/E2M1：查表反量化 × GEMM 融合）</span></summary><div class="meta">leetgpu-history.md:1753</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-3-LG59" data-i="19"><summary><span class="num">LG59</span>Multi-LoRA Batched Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#133 Medium｜T2·★★★★☆｜SGMV/BGMV：一批多 adapter 的分组 GEMV/GEMM）</span></summary><div class="meta">leetgpu-history.md:1820</div><div class="body" data-c="1"></div></details>
+<h2 class="ch-h" id="type-4">阶段4：归一化与位置编码（LLM 前置组件 · 11 题）（11 题）</h2><p><strong>阶段目标</strong>：进入 Attention 前，把 Transformer Block 除 Attention 外的核心组件全过。Norm 放在 GEMM 和 Attention 之间作为过渡。</p>
 <p><strong>刷题顺序</strong>：LG03 → LG17 → LG33 → LG09 → LG27 → LG10 → LG16。</p>
 <table>
 <thead>
@@ -413,19 +417,19 @@ html.docdark{--accent:#93d54a}
 </tr>
 </tbody>
 </table>
-<!-- 题解区-阶段4：逐题追加 --></div></details>
-<details id="prob-4-LG03" data-i="21"><summary><span class="num">LG03</span>ReLU Activation <span class="badge easy">Easy</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T2·★★★★☆｜elementwise 变体训练 + 融合思想入口）</span></summary><div class="meta">leetgpu-history.md:1897</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG17" data-i="22"><summary><span class="num">LG17</span>GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜erf vs tanh 近似，FFN 标配激活）</span></summary><div class="meta">leetgpu-history.md:1983</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG33" data-i="23"><summary><span class="num">LG33</span>SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜x·sigmoid(x)，LLaMA 标准激活）</span></summary><div class="meta">leetgpu-history.md:2069</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG09" data-i="24"><summary><span class="num">LG09</span>Softmax <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜LLM 数值稳定 + online 算法，推理引擎必考｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东｜online版T3·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:2126</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG27" data-i="25"><summary><span class="num">LG27</span>Layer Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★☆｜双归约 + 残差融合，Transformer 标配｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东）</span></summary><div class="meta">leetgpu-history.md:2288</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG10" data-i="26"><summary><span class="num">LG10</span>RMS Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜LLaMA 标配，归约+elementwise 拼装｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东）</span></summary><div class="meta">leetgpu-history.md:2408</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG16" data-i="27"><summary><span class="num">LG16</span>Rotary Positional Embedding <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★☆｜RoPE 实数实现，推理引擎标配｜🎯2026ML手撕·RoPE+插值·MiniMax/Kimi/腾讯）</span></summary><div class="meta">leetgpu-history.md:2523</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG55" data-i="28"><summary><span class="num">LG55</span>Attention with Linear Biases <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#55 Medium｜T2·★★★☆☆｜ALiBi：无 RoPE 的长度外推位置编码）</span></summary><div class="meta">leetgpu-history.md:2633</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG77" data-i="29"><summary><span class="num">LG77</span>Token Embedding Layer <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（官方#106 Medium｜T3·★★★☆☆｜gather + 求和 + LN：BERT 入口三连）</span></summary><div class="meta">leetgpu-history.md:2699</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG72" data-i="30"><summary><span class="num">LG72</span>RMSNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#142 Medium｜T1·★★★★☆｜x̂ 技巧：一行梯度三步走）</span></summary><div class="meta">leetgpu-history.md:2767</div><div class="body" data-c="1"></div></details>
-<details id="prob-4-LG73" data-i="31"><summary><span class="num">LG73</span>LayerNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#144 Medium｜T1·★★★★☆｜经典完整版：mean 保存版的三项公式）</span></summary><div class="meta">leetgpu-history.md:2836</div><div class="body" data-c="1"></div></details>
-<details class="type" id="type-5" data-i="32"><summary>📁 阶段5：Attention 主线（朴素 → Flash · 14 题）（14 题）</summary><div class="body"><p><strong>阶段目标</strong>：全路线高潮、面试权重最大模块。严格按序刷——每一步都是下一步素材。LeetGPU 没有"FlashAttention"独立题，最后一步在 LG15/LG28 优化版上重做：Tiling + Online Softmax + 重计算，并用 Roofline 解释为什么它是 IO-aware 的。</p>
+<!-- 题解区-阶段4：逐题追加 -->
+<details class="seg" id="prob-4-LG03" data-i="21"><summary><span class="num">LG03</span>ReLU Activation <span class="badge easy">Easy</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T2·★★★★☆｜elementwise 变体训练 + 融合思想入口）</span></summary><div class="meta">leetgpu-history.md:1897</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG17" data-i="22"><summary><span class="num">LG17</span>GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜erf vs tanh 近似，FFN 标配激活）</span></summary><div class="meta">leetgpu-history.md:1983</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG33" data-i="23"><summary><span class="num">LG33</span>SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜x·sigmoid(x)，LLaMA 标准激活）</span></summary><div class="meta">leetgpu-history.md:2069</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG09" data-i="24"><summary><span class="num">LG09</span>Softmax <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜LLM 数值稳定 + online 算法，推理引擎必考｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东｜online版T3·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:2126</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG27" data-i="25"><summary><span class="num">LG27</span>Layer Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★☆｜双归约 + 残差融合，Transformer 标配｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东）</span></summary><div class="meta">leetgpu-history.md:2288</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG10" data-i="26"><summary><span class="num">LG10</span>RMS Normalization <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜LLaMA 标配，归约+elementwise 拼装｜🎯2026手撕T1·肌肉记忆级·腾讯混元/壁仞/NVIDIA/滴滴/京东）</span></summary><div class="meta">leetgpu-history.md:2408</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG16" data-i="27"><summary><span class="num">LG16</span>Rotary Positional Embedding <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★☆｜RoPE 实数实现，推理引擎标配｜🎯2026ML手撕·RoPE+插值·MiniMax/Kimi/腾讯）</span></summary><div class="meta">leetgpu-history.md:2523</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG55" data-i="28"><summary><span class="num">LG55</span>Attention with Linear Biases <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#55 Medium｜T2·★★★☆☆｜ALiBi：无 RoPE 的长度外推位置编码）</span></summary><div class="meta">leetgpu-history.md:2633</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG77" data-i="29"><summary><span class="num">LG77</span>Token Embedding Layer <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（官方#106 Medium｜T3·★★★☆☆｜gather + 求和 + LN：BERT 入口三连）</span></summary><div class="meta">leetgpu-history.md:2699</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG72" data-i="30"><summary><span class="num">LG72</span>RMSNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#142 Medium｜T1·★★★★☆｜x̂ 技巧：一行梯度三步走）</span></summary><div class="meta">leetgpu-history.md:2767</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-4-LG73" data-i="31"><summary><span class="num">LG73</span>LayerNorm Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#144 Medium｜T1·★★★★☆｜经典完整版：mean 保存版的三项公式）</span></summary><div class="meta">leetgpu-history.md:2836</div><div class="body" data-c="1"></div></details>
+<h2 class="ch-h" id="type-5">阶段5：Attention 主线（朴素 → Flash · 14 题）（14 题）</h2><p><strong>阶段目标</strong>：全路线高潮、面试权重最大模块。严格按序刷——每一步都是下一步素材。LeetGPU 没有"FlashAttention"独立题，最后一步在 LG15/LG28 优化版上重做：Tiling + Online Softmax + 重计算，并用 Roofline 解释为什么它是 IO-aware 的。</p>
 <p><strong>刷题顺序</strong>：LG15 → LG28 → LG37 → LG30 →（Flash 思想重做，见 LG15/LG28 优化版）。</p>
 <table>
 <thead>
@@ -463,22 +467,22 @@ html.docdark{--accent:#93d54a}
 </tr>
 </tbody>
 </table>
-<!-- 题解区-阶段5：逐题追加 --></div></details>
-<details id="prob-5-LG15" data-i="33"><summary><span class="num">LG15</span>Softmax Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜SDPA 核心实现，FlashAttention 前置｜🎯2026手撕T3·FA分块·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:2918</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG28" data-i="34"><summary><span class="num">LG28</span>Multi-Head Self-Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T1·★★★★★｜大厂压轴：GEMM+归约+softmax 全家桶终考｜🎯2026ML手撕·手写MHA·Kimi/腾讯/MiniMax/美团/滴滴）</span></summary><div class="meta">leetgpu-history.md:3070</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG37" data-i="35"><summary><span class="num">LG37</span>Grouped Query Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜MQA/GQA，当前 LLM 推理标配）</span></summary><div class="meta">leetgpu-history.md:3175</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG30" data-i="36"><summary><span class="num">LG30</span>Fused QKV + RoPE + KV Cache <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★★☆｜2025 新题，推理引擎岗实战）</span></summary><div class="meta">leetgpu-history.md:3260</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG29" data-i="37"><summary><span class="num">LG29</span>Sliding Window Self-Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★☆☆｜窗口 mask + 块级跳过，Mistral 风格）</span></summary><div class="meta">leetgpu-history.md:3403</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG47" data-i="38"><summary><span class="num">LG47</span>Paged Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#86 Medium｜T1·★★★★★｜vLLM 岗必考：block_table 间接寻址 + decode attention）</span></summary><div class="meta">leetgpu-history.md:3517</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG48" data-i="39"><summary><span class="num">LG48</span>Flash Decoding Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#141 Hard｜T1·★★★★☆｜Split-KV：长上下文 decode 的并行度换法）</span></summary><div class="meta">leetgpu-history.md:3663</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG49" data-i="40"><summary><span class="num">LG49</span>Split-KV Attention Reduction <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#128 Medium｜T2·★★★★☆｜LSE 合并数学题：FlashDecoding 的后半截）</span></summary><div class="meta">leetgpu-history.md:3758</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG50" data-i="41"><summary><span class="num">LG50</span>Paged Chunked Prefill Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#145 Hard｜T2·★★★★☆｜varlen+分页+GQA+causal 四合一：vLLM 真 decode/prefill 统一 kernel）</span></summary><div class="meta">leetgpu-history.md:3851</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG51" data-i="42"><summary><span class="num">LG51</span>Multi-Head Latent Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#114 Hard｜T1·★★★★☆｜MLA 吸收式 decode：K 永不现形）</span></summary><div class="meta">leetgpu-history.md:3966</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG52" data-i="43"><summary><span class="num">LG52</span>Kimi Delta Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#120 Medium｜T2·★★★☆☆｜KDA 递推：channel-wise 遗忘 + delta 修正）</span></summary><div class="meta">leetgpu-history.md:4049</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG53" data-i="44"><summary><span class="num">LG53</span>Shared Prefix Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#88 Medium｜T2·★★★★☆｜Hydragen 级联：prefix 只读一次 + LSE 两段合并）</span></summary><div class="meta">leetgpu-history.md:4151</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG54" data-i="45"><summary><span class="num">LG54</span>Speculative Tree Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#132 Hard｜T2·★★★★☆｜树形 mask 一般化：祖先链可见集）</span></summary><div class="meta">leetgpu-history.md:4223</div><div class="body" data-c="1"></div></details>
-<details id="prob-5-LG71" data-i="46"><summary><span class="num">LG71</span>Softmax Attention Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#111 Medium｜T1·★★★★☆｜softmax Jacobian：rowsum 修正项的现场推导）</span></summary><div class="meta">leetgpu-history.md:4297</div><div class="body" data-c="1"></div></details>
-<details class="type" id="type-6" data-i="47"><summary>📁 阶段6：融合、量化与进阶模式（按岗位取舍 · 36 题）（36 题）</summary><div class="body"><p><strong>阶段目标</strong>：无严格线性依赖，按目标岗位（推理引擎/量化部署/训练框架/架构方向）取舍推进。</p>
+<!-- 题解区-阶段5：逐题追加 -->
+<details class="seg" id="prob-5-LG15" data-i="33"><summary><span class="num">LG15</span>Softmax Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T1·★★★★★｜SDPA 核心实现，FlashAttention 前置｜🎯2026手撕T3·FA分块·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:2918</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG28" data-i="34"><summary><span class="num">LG28</span>Multi-Head Self-Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T1·★★★★★｜大厂压轴：GEMM+归约+softmax 全家桶终考｜🎯2026ML手撕·手写MHA·Kimi/腾讯/MiniMax/美团/滴滴）</span></summary><div class="meta">leetgpu-history.md:3070</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG37" data-i="35"><summary><span class="num">LG37</span>Grouped Query Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜MQA/GQA，当前 LLM 推理标配）</span></summary><div class="meta">leetgpu-history.md:3175</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG30" data-i="36"><summary><span class="num">LG30</span>Fused QKV + RoPE + KV Cache <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★★☆｜2025 新题，推理引擎岗实战）</span></summary><div class="meta">leetgpu-history.md:3260</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG29" data-i="37"><summary><span class="num">LG29</span>Sliding Window Self-Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★☆☆｜窗口 mask + 块级跳过，Mistral 风格）</span></summary><div class="meta">leetgpu-history.md:3403</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG47" data-i="38"><summary><span class="num">LG47</span>Paged Attention <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#86 Medium｜T1·★★★★★｜vLLM 岗必考：block_table 间接寻址 + decode attention）</span></summary><div class="meta">leetgpu-history.md:3517</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG48" data-i="39"><summary><span class="num">LG48</span>Flash Decoding Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#141 Hard｜T1·★★★★☆｜Split-KV：长上下文 decode 的并行度换法）</span></summary><div class="meta">leetgpu-history.md:3663</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG49" data-i="40"><summary><span class="num">LG49</span>Split-KV Attention Reduction <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#128 Medium｜T2·★★★★☆｜LSE 合并数学题：FlashDecoding 的后半截）</span></summary><div class="meta">leetgpu-history.md:3758</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG50" data-i="41"><summary><span class="num">LG50</span>Paged Chunked Prefill Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#145 Hard｜T2·★★★★☆｜varlen+分页+GQA+causal 四合一：vLLM 真 decode/prefill 统一 kernel）</span></summary><div class="meta">leetgpu-history.md:3851</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG51" data-i="42"><summary><span class="num">LG51</span>Multi-Head Latent Attention <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#114 Hard｜T1·★★★★☆｜MLA 吸收式 decode：K 永不现形）</span></summary><div class="meta">leetgpu-history.md:3966</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG52" data-i="43"><summary><span class="num">LG52</span>Kimi Delta Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#120 Medium｜T2·★★★☆☆｜KDA 递推：channel-wise 遗忘 + delta 修正）</span></summary><div class="meta">leetgpu-history.md:4049</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG53" data-i="44"><summary><span class="num">LG53</span>Shared Prefix Attention <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#88 Medium｜T2·★★★★☆｜Hydragen 级联：prefix 只读一次 + LSE 两段合并）</span></summary><div class="meta">leetgpu-history.md:4151</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG54" data-i="45"><summary><span class="num">LG54</span>Speculative Tree Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#132 Hard｜T2·★★★★☆｜树形 mask 一般化：祖先链可见集）</span></summary><div class="meta">leetgpu-history.md:4223</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-5-LG71" data-i="46"><summary><span class="num">LG71</span>Softmax Attention Backward <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#111 Medium｜T1·★★★★☆｜softmax Jacobian：rowsum 修正项的现场推导）</span></summary><div class="meta">leetgpu-history.md:4297</div><div class="body" data-c="1"></div></details>
+<h2 class="ch-h" id="type-6">阶段6：融合、量化与进阶模式（按岗位取舍 · 36 题）（36 题）</h2><p><strong>阶段目标</strong>：无严格线性依赖，按目标岗位（推理引擎/量化部署/训练框架/架构方向）取舍推进。</p>
 <p><strong>分组与刷题顺序</strong>：</p>
 <table>
 <thead>
@@ -521,66 +525,74 @@ html.docdark{--accent:#93d54a}
 </tr>
 </tbody>
 </table>
-<!-- 题解区-阶段6：逐题追加 --></div></details>
-<details id="prob-6-LG18" data-i="48"><summary><span class="num">LG18</span>Swish-Gated Linear Unit <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜SwiGLU 结构 = 门控三件套拼装｜🎯2026ML手撕·SwiGLU·MiniMax/美团/滴滴）</span></summary><div class="meta">leetgpu-history.md:4386</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG19" data-i="49"><summary><span class="num">LG19</span>LoRA Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜低秩旁路 = 小 GEMM 链 + 残差）</span></summary><div class="meta">leetgpu-history.md:4477</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG39" data-i="50"><summary><span class="num">LG39</span>Weight Dequantization <span class="badge easy">Easy</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T2·★★★☆☆｜解包布局对照，与 LG38 配对理解）</span></summary><div class="meta">leetgpu-history.md:4577</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG38" data-i="51"><summary><span class="num">LG38</span>INT4 Weight-Only Quantized MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★☆☆｜W4A16 反量化融合，消费级部署核心｜🎯2026手撕T2·量化GEMM·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:4626</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG12" data-i="52"><summary><span class="num">LG12</span>INT8 Quantized MatMul <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜量化推理必考，W8A8 心智模型｜🎯2026手撕T2·量化GEMM·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:4742</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG40" data-i="53"><summary><span class="num">LG40</span>INT8 KV Cache Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★☆☆｜KV 量化 + flash 改造，vLLM 长上下文标配）</span></summary><div class="meta">leetgpu-history.md:4848</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG23" data-i="54"><summary><span class="num">LG23</span>Top-K Selection <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜阈值收缩 + 原子计数，采样前站｜🎯2026手撕T3·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:4950</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG42" data-i="55"><summary><span class="num">LG42</span>Top-p Sampling <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜累计概率截断，与 Top-K 并列的解码标准考点）</span></summary><div class="meta">leetgpu-history.md:5042</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG26" data-i="56"><summary><span class="num">LG26</span>Batch Normalization <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜训练态二维归约 vs 推理态 scale+shift）</span></summary><div class="meta">leetgpu-history.md:5104</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG05" data-i="57"><summary><span class="num">LG05</span>1D Convolution <span class="badge easy">Easy</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T3·★★★☆☆｜stencil 访存模式，卷积家族入门）</span></summary><div class="meta">leetgpu-history.md:5206</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG20" data-i="58"><summary><span class="num">LG20</span>2D Convolution <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜SMEM tile + halo 四周扩展）</span></summary><div class="meta">leetgpu-history.md:5316</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG21" data-i="59"><summary><span class="num">LG21</span>Histogramming <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜原子冲突 → 私有化，scatter 型代表）</span></summary><div class="meta">leetgpu-history.md:5435</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG22" data-i="60"><summary><span class="num">LG22</span>Sorting <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜bitonic 排序网络，数据并行排序代表）</span></summary><div class="meta">leetgpu-history.md:5524</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG14" data-i="61"><summary><span class="num">LG14</span>Sparse Matrix-Vector Multiplication <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜CSR 格式 + 不规则访存）</span></summary><div class="meta">leetgpu-history.md:5644</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG24" data-i="62"><summary><span class="num">LG24</span>Mean Squared Error <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★☆☆☆｜Reduction 直接复用 + 融合 loss）</span></summary><div class="meta">leetgpu-history.md:5741</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG25" data-i="63"><summary><span class="num">LG25</span>Categorical Cross-Entropy Loss <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★☆☆☆｜log-sum-exp + pick，与 softmax 共享数值内核）</span></summary><div class="meta">leetgpu-history.md:5834</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG31" data-i="64"><summary><span class="num">LG31</span>GPT-2 (120M) Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜多 kernel 组合毕业考，LeetGPU 2025 新题）</span></summary><div class="meta">leetgpu-history.md:5935</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG41" data-i="65"><summary><span class="num">LG41</span>Llama Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜RMSNorm+SwiGLU+RoPE+GQA 整块融合，LLM 岗比 GPT-2 更有代表性）</span></summary><div class="meta">leetgpu-history.md:6035</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG43" data-i="66"><summary><span class="num">LG43</span>MoE Top-K Gating <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜softmax+topk+scatter 路由，Mixtral/DeepSeek 必备｜🎯2026ML手撕·MoEPython·MiniMax/字节/美团）</span></summary><div class="meta">leetgpu-history.md:6079</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG44" data-i="67"><summary><span class="num">LG44</span>Speculative Decoding Verification <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜草稿批量并行验证，投机解码核心）</span></summary><div class="meta">leetgpu-history.md:6168</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG45" data-i="68"><summary><span class="num">LG45</span>Linear Self-Attention <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜序列维改特征维，线性注意力入门）</span></summary><div class="meta">leetgpu-history.md:6267</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG46" data-i="69"><summary><span class="num">LG46</span>SSM Selective Scan <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜Mamba 核心算子，方向相关岗升 T2）</span></summary><div class="meta">leetgpu-history.md:6380</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG64" data-i="70"><summary><span class="num">LG64</span>Fused Linear Cross-Entropy <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#129 Hard｜T1·★★★★☆｜logits 不落盘：大头张量消减的极致）</span></summary><div class="meta">leetgpu-history.md:6481</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG65" data-i="71"><summary><span class="num">LG65</span>Fused Residual Add + RMSNorm <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#83 Medium｜T1·★★★★★｜每个子层前的标配融合：省一整趟读写）</span></summary><div class="meta">leetgpu-history.md:6555</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG66" data-i="72"><summary><span class="num">LG66</span>Fused LayerNorm + Linear + GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#131 Medium｜T2·★★★☆☆｜归一化进 GEMM 的 prologue 融合）</span></summary><div class="meta">leetgpu-history.md:6621</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG67" data-i="73"><summary><span class="num">LG67</span>Fused Gate-Up + SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#146 Medium｜T2·★★★★☆｜SwiGLU 前半：双 GEMM 一 pass + 门控 epilogue）</span></summary><div class="meta">leetgpu-history.md:6668</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG68" data-i="74"><summary><span class="num">LG68</span>RMSNorm + W8A8 Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#149 Medium｜T2·★★★★☆｜归一化直通量化 GEMM：FP8 时代的 FFN 入口）</span></summary><div class="meta">leetgpu-history.md:6731</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG69" data-i="75"><summary><span class="num">LG69</span>Fused Logit Penalties <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（官方#121 Medium｜T3·★★★☆☆｜采样前的 logits 修正：gather-scatter 小刀）</span></summary><div class="meta">leetgpu-history.md:6804</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG70" data-i="76"><summary><span class="num">LG70</span>Fused MoE-SwiGLU <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#130 Hard｜T1·★★★★☆｜专家层全家桶：路由→双投影→门控→降投影→加权合并）</span></summary><div class="meta">leetgpu-history.md:6869</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG60" data-i="77"><summary><span class="num">LG60</span>PPO Clipped Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#107 Medium｜T2·★★★★☆｜ratio-clip：RLHF 手撕第一题）</span></summary><div class="meta">leetgpu-history.md:6947</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG61" data-i="78"><summary><span class="num">LG61</span>DPO Sequence Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#108 Medium｜T2·★★★★☆｜隐式奖励差 + log-sigmoid：无 reward 模型的对齐）</span></summary><div class="meta">leetgpu-history.md:7007</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG62" data-i="79"><summary><span class="num">LG62</span>GRPO Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#109 Medium｜T2·★★★★☆｜组归一 advantage + clip + KL 正则：无 critic 的 RL｜🎯2026ML手撕超高频·现场写GRPO loss·Kimi/华为/MiniMax/蚂蚁）</span></summary><div class="meta">leetgpu-history.md:7069</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG74" data-i="80"><summary><span class="num">LG74</span>Fused AdamW <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#127 Medium｜T1·★★★★☆｜逐元素五连更新一个 kernel：优化器步的带宽账）</span></summary><div class="meta">leetgpu-history.md:7146</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG75" data-i="81"><summary><span class="num">LG75</span>Muon Optimizer <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#151 Medium｜T2·★★★☆☆｜Newton-Schulz 正交化：Kimi K2 同款优化器）</span></summary><div class="meta">leetgpu-history.md:7205</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG76" data-i="82"><summary><span class="num">LG76</span>MoE Expert Weight Gradient <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#155 Medium｜T2·★★★☆☆｜分组 dW：grouped GEMM 的转置版）</span></summary><div class="meta">leetgpu-history.md:7269</div><div class="body" data-c="1"></div></details>
-<details id="prob-6-LG78" data-i="83"><summary><span class="num">LG78</span>MoE Token Dispatch <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#91 Medium｜T2·★★★★☆｜稳定排序 + 置换拷贝：MoE 的&quot;第一公里&quot;）</span></summary><div class="meta">leetgpu-history.md:7330</div><div class="body" data-c="1"></div></details>
-<footer>由 build-leetgpu-views.py 于 2026-12-13 从 leetgpu-history.md 自动生成 · 6 个难度区 · 78 题 · 内容 100% 还原</footer>
+<!-- 题解区-阶段6：逐题追加 -->
+<details class="seg" id="prob-6-LG18" data-i="48"><summary><span class="num">LG18</span>Swish-Gated Linear Unit <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜SwiGLU 结构 = 门控三件套拼装｜🎯2026ML手撕·SwiGLU·MiniMax/美团/滴滴）</span></summary><div class="meta">leetgpu-history.md:4386</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG19" data-i="49"><summary><span class="num">LG19</span>LoRA Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜低秩旁路 = 小 GEMM 链 + 残差）</span></summary><div class="meta">leetgpu-history.md:4477</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG39" data-i="50"><summary><span class="num">LG39</span>Weight Dequantization <span class="badge easy">Easy</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T2·★★★☆☆｜解包布局对照，与 LG38 配对理解）</span></summary><div class="meta">leetgpu-history.md:4577</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG38" data-i="51"><summary><span class="num">LG38</span>INT4 Weight-Only Quantized MatMul <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★☆☆｜W4A16 反量化融合，消费级部署核心｜🎯2026手撕T2·量化GEMM·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:4626</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG12" data-i="52"><summary><span class="num">LG12</span>INT8 Quantized MatMul <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★★☆｜量化推理必考，W8A8 心智模型｜🎯2026手撕T2·量化GEMM·阿里云/硅基流动/NVIDIA/字节芯片）</span></summary><div class="meta">leetgpu-history.md:4742</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG40" data-i="53"><summary><span class="num">LG40</span>INT8 KV Cache Attention <span class="badge hard">Hard</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T2·★★★☆☆｜KV 量化 + flash 改造，vLLM 长上下文标配）</span></summary><div class="meta">leetgpu-history.md:4848</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG23" data-i="54"><summary><span class="num">LG23</span>Top-K Selection <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜阈值收缩 + 原子计数，采样前站｜🎯2026手撕T3·快手/Kimi/百度智能云）</span></summary><div class="meta">leetgpu-history.md:4950</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG42" data-i="55"><summary><span class="num">LG42</span>Top-p Sampling <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜累计概率截断，与 Top-K 并列的解码标准考点）</span></summary><div class="meta">leetgpu-history.md:5042</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG26" data-i="56"><summary><span class="num">LG26</span>Batch Normalization <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜训练态二维归约 vs 推理态 scale+shift）</span></summary><div class="meta">leetgpu-history.md:5104</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG05" data-i="57"><summary><span class="num">LG05</span>1D Convolution <span class="badge easy">Easy</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Easy｜T3·★★★☆☆｜stencil 访存模式，卷积家族入门）</span></summary><div class="meta">leetgpu-history.md:5206</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG20" data-i="58"><summary><span class="num">LG20</span>2D Convolution <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T2·★★★☆☆｜SMEM tile + halo 四周扩展）</span></summary><div class="meta">leetgpu-history.md:5316</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG21" data-i="59"><summary><span class="num">LG21</span>Histogramming <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜原子冲突 → 私有化，scatter 型代表）</span></summary><div class="meta">leetgpu-history.md:5435</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG22" data-i="60"><summary><span class="num">LG22</span>Sorting <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜bitonic 排序网络，数据并行排序代表）</span></summary><div class="meta">leetgpu-history.md:5524</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG14" data-i="61"><summary><span class="num">LG14</span>Sparse Matrix-Vector Multiplication <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜CSR 格式 + 不规则访存）</span></summary><div class="meta">leetgpu-history.md:5644</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG24" data-i="62"><summary><span class="num">LG24</span>Mean Squared Error <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★☆☆☆｜Reduction 直接复用 + 融合 loss）</span></summary><div class="meta">leetgpu-history.md:5741</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG25" data-i="63"><summary><span class="num">LG25</span>Categorical Cross-Entropy Loss <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★☆☆☆｜log-sum-exp + pick，与 softmax 共享数值内核）</span></summary><div class="meta">leetgpu-history.md:5834</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG31" data-i="64"><summary><span class="num">LG31</span>GPT-2 (120M) Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜多 kernel 组合毕业考，LeetGPU 2025 新题）</span></summary><div class="meta">leetgpu-history.md:5935</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG41" data-i="65"><summary><span class="num">LG41</span>Llama Transformer Block <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜RMSNorm+SwiGLU+RoPE+GQA 整块融合，LLM 岗比 GPT-2 更有代表性）</span></summary><div class="meta">leetgpu-history.md:6035</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG43" data-i="66"><summary><span class="num">LG43</span>MoE Top-K Gating <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Medium｜T3·★★★☆☆｜softmax+topk+scatter 路由，Mixtral/DeepSeek 必备｜🎯2026ML手撕·MoEPython·MiniMax/字节/美团）</span></summary><div class="meta">leetgpu-history.md:6079</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG44" data-i="67"><summary><span class="num">LG44</span>Speculative Decoding Verification <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜草稿批量并行验证，投机解码核心）</span></summary><div class="meta">leetgpu-history.md:6168</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG45" data-i="68"><summary><span class="num">LG45</span>Linear Self-Attention <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜序列维改特征维，线性注意力入门）</span></summary><div class="meta">leetgpu-history.md:6267</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG46" data-i="69"><summary><span class="num">LG46</span>SSM Selective Scan <span class="badge hard">Hard</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（Hard｜T3·★★★☆☆｜Mamba 核心算子，方向相关岗升 T2）</span></summary><div class="meta">leetgpu-history.md:6380</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG64" data-i="70"><summary><span class="num">LG64</span>Fused Linear Cross-Entropy <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#129 Hard｜T1·★★★★☆｜logits 不落盘：大头张量消减的极致）</span></summary><div class="meta">leetgpu-history.md:6481</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG65" data-i="71"><summary><span class="num">LG65</span>Fused Residual Add + RMSNorm <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#83 Medium｜T1·★★★★★｜每个子层前的标配融合：省一整趟读写）</span></summary><div class="meta">leetgpu-history.md:6555</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG66" data-i="72"><summary><span class="num">LG66</span>Fused LayerNorm + Linear + GELU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#131 Medium｜T2·★★★☆☆｜归一化进 GEMM 的 prologue 融合）</span></summary><div class="meta">leetgpu-history.md:6621</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG67" data-i="73"><summary><span class="num">LG67</span>Fused Gate-Up + SiLU <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#146 Medium｜T2·★★★★☆｜SwiGLU 前半：双 GEMM 一 pass + 门控 epilogue）</span></summary><div class="meta">leetgpu-history.md:6668</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG68" data-i="74"><summary><span class="num">LG68</span>RMSNorm + W8A8 Linear <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#149 Medium｜T2·★★★★☆｜归一化直通量化 GEMM：FP8 时代的 FFN 入口）</span></summary><div class="meta">leetgpu-history.md:6731</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG69" data-i="75"><summary><span class="num">LG69</span>Fused Logit Penalties <span class="badge medium">Medium</span> <span class="badge t3">T3</span> <span style="font-size:12px;color:var(--dim)">（官方#121 Medium｜T3·★★★☆☆｜采样前的 logits 修正：gather-scatter 小刀）</span></summary><div class="meta">leetgpu-history.md:6804</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG70" data-i="76"><summary><span class="num">LG70</span>Fused MoE-SwiGLU <span class="badge hard">Hard</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#130 Hard｜T1·★★★★☆｜专家层全家桶：路由→双投影→门控→降投影→加权合并）</span></summary><div class="meta">leetgpu-history.md:6869</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG60" data-i="77"><summary><span class="num">LG60</span>PPO Clipped Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#107 Medium｜T2·★★★★☆｜ratio-clip：RLHF 手撕第一题）</span></summary><div class="meta">leetgpu-history.md:6947</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG61" data-i="78"><summary><span class="num">LG61</span>DPO Sequence Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#108 Medium｜T2·★★★★☆｜隐式奖励差 + log-sigmoid：无 reward 模型的对齐）</span></summary><div class="meta">leetgpu-history.md:7007</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG62" data-i="79"><summary><span class="num">LG62</span>GRPO Surrogate Loss <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#109 Medium｜T2·★★★★☆｜组归一 advantage + clip + KL 正则：无 critic 的 RL｜🎯2026ML手撕超高频·现场写GRPO loss·Kimi/华为/MiniMax/蚂蚁）</span></summary><div class="meta">leetgpu-history.md:7069</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG74" data-i="80"><summary><span class="num">LG74</span>Fused AdamW <span class="badge medium">Medium</span> <span class="badge t1">T1</span> <span style="font-size:12px;color:var(--dim)">（官方#127 Medium｜T1·★★★★☆｜逐元素五连更新一个 kernel：优化器步的带宽账）</span></summary><div class="meta">leetgpu-history.md:7146</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG75" data-i="81"><summary><span class="num">LG75</span>Muon Optimizer <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#151 Medium｜T2·★★★☆☆｜Newton-Schulz 正交化：Kimi K2 同款优化器）</span></summary><div class="meta">leetgpu-history.md:7205</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG76" data-i="82"><summary><span class="num">LG76</span>MoE Expert Weight Gradient <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#155 Medium｜T2·★★★☆☆｜分组 dW：grouped GEMM 的转置版）</span></summary><div class="meta">leetgpu-history.md:7269</div><div class="body" data-c="1"></div></details>
+<details class="seg" id="prob-6-LG78" data-i="83"><summary><span class="num">LG78</span>MoE Token Dispatch <span class="badge medium">Medium</span> <span class="badge t2">T2</span> <span style="font-size:12px;color:var(--dim)">（官方#91 Medium｜T2·★★★★☆｜稳定排序 + 置换拷贝：MoE 的&quot;第一公里&quot;）</span></summary><div class="meta">leetgpu-history.md:7330</div><div class="body" data-c="1"></div></details>
+<footer>由 build-leetgpu-views.py 于 2026-12-22 从 leetgpu-history.md 自动生成 · 6 个难度区 · 78 题 · 内容 100% 还原</footer>
 </main>
 </div>
-<script>// ============ 按需加载运行时（leetgpu-chunks/ + leetgpu-search-index.json） ============
+<script>// ============ 按需加载运行时（leetgpu-chunks/ + leetgpu-search-index.json），样式对齐 sprint-review ============
 if(location.protocol==='file:'){
   const tip=document.createElement('div');
   tip.style.cssText='background:#fff3cd;color:#856404;padding:8px 16px;font-size:13px;border-bottom:1px solid #ffeeba';
   tip.innerHTML='⚠️ file:// 直开会被 CORS 拦截按需加载——请在笔记目录运行 <code>python serve.py</code>（一键开三页）后访问本页';
   document.body.prepend(tip);
 }
-const ds=[...document.querySelectorAll('main details')];
+const ds=[...document.querySelectorAll('main details.seg')];
 const links=[...document.querySelectorAll('nav a[data-i]')];
-const bar=document.getElementById('progress');
 const countEl=document.getElementById('count');
 function updateProgress(){
   const open=ds.filter(d=>d.open).length;
-  bar.style.width=(ds.length?open/ds.length*100:0)+'%';
   countEl.textContent=open+'/'+ds.length;
 }
 function openAll(ds){ds.forEach(d=>d.open=true);}
 function closeAll(){ds.forEach(d=>d.open=false);}
 document.getElementById('btnOpen').onclick=()=>openAll(ds);
 document.getElementById('btnClose').onclick=closeAll;
+document.getElementById('navOpen').onclick=()=>document.querySelectorAll('nav details.ch').forEach(d=>d.open=true);
+document.getElementById('navClose').onclick=()=>document.querySelectorAll('nav details.ch').forEach(d=>d.open=false);
+// 收起/展开左侧目录（localStorage 记住状态；键与 sprint 分开——flip-app 同源 iframe 共用 localStorage）
+const nt=document.getElementById('navToggle');
+const applyNav=hide=>{document.body.classList.toggle('no-nav',hide);
+  nt.textContent=hide?'▶ 展开目录':'◀ 收起目录';
+  try{localStorage.setItem('lg-nav-hide',hide?'1':'0')}catch(e){}};
+try{applyNav(localStorage.getItem('lg-nav-hide')==='1')}catch(e){}
+nt.onclick=()=>applyNav(!document.body.classList.contains('no-nav'));
+document.getElementById('btnTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const _bodyCache=new Map();
 function getBody(i){
   if(_bodyCache.has(i)) return Promise.resolve(_bodyCache.get(i));
@@ -607,6 +619,7 @@ const search=document.getElementById('search');
 search.addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   if(!q){ links.forEach(a=>a.classList.remove('dim','match')); return; }
+  document.querySelectorAll('nav details.ch').forEach(d=>d.open=true);   // 过滤时展开全部导航组（sprint 同款）
   getSidx().then(idx=>{
     const hit=new Set(idx.filter(en=>en.t.toLowerCase().includes(q)).map(en=>en.i));
     links.forEach(a=>{
@@ -627,8 +640,11 @@ links.forEach(a=>{
     e.preventDefault();
     const d=document.querySelector('main details[data-i="'+a.dataset.i+'"]');
     if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}
+    else{   // 概览链接（main 里是 h2 不是 details）：直接锚点滚动
+      const t=document.getElementById((a.getAttribute('href')||'').slice(1));
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    }
   });
 });
 updateProgress();</script>
-<script>(function(){var n=document.querySelector('nav'),b=document.getElementById('btnFold');if(!n||!b)return;function ap(m){n.classList.toggle('mini',m);b.textContent=m?'»':'«';try{localStorage.setItem('lg-nav-mini',m?'1':'0')}catch(e){}}b.onclick=function(){ap(!n.classList.contains('mini'))};try{ap(localStorage.getItem('lg-nav-mini')==='1')}catch(e){}})();</script>
 </body></html>

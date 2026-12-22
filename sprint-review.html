@@ -763,7 +763,7 @@ html.docdark{--accent:#4d9fff}
 生成方式：sprint-parts/ 各块由 fork 子 agent 按《sprint-summary-plan.md》规范产出，本文件由 merge_parts.py 拼接
 修改姿势：改对应 part 文件后重跑 merge_parts.py，勿直接改本文件
 子章结构：章 → 子章（独立分隔行「### 子章 N：标题」）→ 段，由本脚本按 reviewed-history.md 子章边界自动插入（2026-12-19 起，重跑不丢）
-生成日期：2026-12-21</p>
+生成日期：2026-12-22</p>
 </blockquote>
 <h2 class="ch-h" id="se26fd7">章节面试重要性排名（段级【频率】聚合：特高×4+高×3+中×2+低×1，重跑自动更新）</h2><blockquote>
 <p>冲刺复习顺序：<strong>T0 精读</strong>（分值与特高+高占比双高）→ <strong>T1 重点段</strong> → <strong>T2 按目标公司挑</strong>（蚂蚁/阿里冲 Agent 章、平台岗冲第十章）→ <strong>T3 快速过</strong>。</p>
@@ -9637,6 +9637,405 @@ html.docdark{--accent:#4d9fff}
 </tbody>
 </table>
 <p>block_table=寻址层不是第三种缓存（trie/hash=怎么找命中、block_table=找到后怎么取数）；vLLM 选 hash 三理由=实现简单+16 粒度够用+与 paged 寻址对齐（寻址本来就是块粒度）。</p>
+<p><strong>⑨ 追问展开：crossover 吞吐账五轮深挖（2026-12-22）——"拿延迟换吞吐"→B 与 max_num_seqs→150G 来源→混批→PD 分离</strong></p>
+<p><strong>设定（全套账的公共前提：70B、A100、FP16）</strong>：权重 140GB、HBM 带宽 2TB/s、算力 312 TFLOPS。三笔账：</p>
+<table>
+<thead>
+<tr>
+<th>账</th>
+<th>大小</th>
+<th>随 B 怎么变</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读权重</td>
+<td>140GB ÷ 2TB/s = <strong>70ms</strong></td>
+<td><strong>不变</strong>——权重只有一份，B=64 还是 128，一次 forward 都只把权重读一遍</td>
+</tr>
+<tr>
+<td>读 KV</td>
+<td>每请求 ≈0.32ms（约 2K seq）</td>
+<td>×B 线性涨——每个请求一份 KV，每步都要读</td>
+</tr>
+<tr>
+<td>前向 FLOPs</td>
+<td>每请求 150G ÷ 312T ≈ 0.48ms</td>
+<td>×B 线性涨——GEMM 的 M 维就是 B</td>
+</tr>
+</tbody>
+</table>
+<p>\(\text{TPOT} = \max(70\text{ms},\ \text{KV+FLOPs})\)：B=64 时 KV+FLOPs=64×(0.32+0.48)=51ms 藏在 70ms 地板下面 → TPOT 钉死 70ms；B=128 时 128×0.8=103ms 超过地板 → TPOT=103ms。</p>
+<p><strong>轮1：B≥128"拿延迟换吞吐"，吞吐怎么涨的？——一行公式：吞吐 = B ÷ TPOT</strong></p>
+<p>每步同时给 B 个请求各出 1 个 token、每步花 TPOT 时间：</p>
+<table>
+<thead>
+<tr>
+<th>B</th>
+<th>TPOT</th>
+<th>吞吐 = B/TPOT</th>
+<th>相比上一档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>70ms</td>
+<td>14 tok/s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>64</td>
+<td>70ms（地板）</td>
+<td>64/0.07 = <strong>914</strong></td>
+<td>B×64、TPOT 不变 → 吞吐×64，<strong>延迟零代价</strong></td>
+</tr>
+<tr>
+<td>128</td>
+<td>103ms</td>
+<td>128/0.103 = <strong>1243</strong></td>
+<td>B×2、TPOT 只×1.47 → 吞吐×1.36（<strong>+36%</strong>）</td>
+</tr>
+<tr>
+<td>256</td>
+<td>205ms</td>
+<td>256/0.205 = <strong>1249</strong></td>
+<td>B×2、TPOT×2 → 相互抵消，<strong>吞吐到顶不涨</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>B≤64 白赚</strong>：瓶颈是读权重 70ms，往 batch 加请求每步时间一点不变（51ms 被地板盖着），每步产出 1→64 个 token——吞吐 14→914 不付任何代价。</li>
+<li><strong>B≥128 拿延迟换吞吐</strong>：KV+FLOPs 涨过地板成新瓶颈，再加请求每步开始变长（70→103ms，每个用户每 token 多等 47%——<strong>付的代价</strong>）；换来 B 翻倍（产出×2）&gt; 时间×1.47，吞吐 914→1243（<strong>+36%</strong>——<strong>买到的收益</strong>）。一付出一收益，等价交换，所以叫"换"。</li>
+<li><strong>B=256 换不动了</strong>：B×2 但 TPOT 也×2（103→205ms）相互抵消，吞吐 1243→1249 基本不动——再往上加请求只剩延迟涨、吞吐不涨，纯亏（roofline 顶：带宽和算力都快吃满，B=256 时前向 FLOPs 123ms 是最大项，已 compute bound）。</li>
+<li><strong>为什么加 B 能超 70ms</strong>：读权重是"全 batch 摊一份"的固定开销，KV 和 FLOPs 是"每请求一份"的可变开销；B 小时固定项独大，×0.8ms/请求 超过 70ms 后可变项接管——交叉点就是 crossover（64 和 128 之间）。</li>
+<li><strong>简写澄清</strong>："attention 超过读权重"不精确——真正超过 70ms 的不是 attention 算的 5.4G（太小），而是"<strong>读 KV + 整个前向 FLOPs 合计</strong>"（attention 贡献的主要是读 KV 的带宽，不是计算）。</li>
+</ul>
+<p><strong>轮2：B 是什么、和 max_num_seqs 什么关系、离线拉满设多少</strong></p>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>是什么</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B（batch size）</td>
+<td><strong>一步 decode forward 里实际拼在一起的请求数</strong>——每请求各出 1 个 token，拼成一个 batch 过一遍模型</td>
+<td>运行时动态值，请求来来走走每步都在变</td>
+</tr>
+<tr>
+<td>max_num_seqs</td>
+<td>vLLM 的 config 参数，<strong>running 队列最大长度 = B 的天花板</strong>（默认 256）</td>
+<td>配置的静态上限</td>
+</tr>
+<tr>
+<td>实际 B</td>
+<td>min(max_num_seqs, KV 池还能装几个请求, 当前排队请求数)</td>
+<td>continuous batching 每步自动凑</td>
+</tr>
+</tbody>
+</table>
+<p>调参只能调 max_num_seqs（给上限），B 是调度器在上限和显存之下自己凑的。<strong>在线 crossover 验证</strong>：70ms ÷ 0.8ms/请求 = 87.5 → B=87 是 TPOT 还钉 70ms 的最大整数（B=88 时 KV+FLOPs=70.4ms 刚冒头）——在线 max_num_seqs 设 64~87 即"停在 crossover 前"。</p>
+<p><strong>离线"拉满"设多少——拉满 ≠ 数字越大越好</strong>（吞吐曲线 B≈128 就到顶）：</p>
+<table>
+<thead>
+<tr>
+<th>max_num_seqs 设成</th>
+<th>实际效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128</td>
+<td>吞吐 1243 tok/s（已拿到渐近线 1250 的 99.5%）</td>
+</tr>
+<tr>
+<td>256</td>
+<td>1249 tok/s（只多 0.5%，TPOT 却 103→205ms）</td>
+</tr>
+<tr>
+<td>512/1024</td>
+<td><strong>吞吐一分不涨</strong>（compute bound，B/TPOT=1/0.8ms=1250 封顶），纯多占 KV 池、多付延迟</td>
+</tr>
+</tbody>
+</table>
+<p>离线实操 = <strong>max_num_seqs 给一个 ≥256 的大数（默认 256 就够），让真正的天花板 = KV 显存池自动决定 B</strong>——池装满 scheduler 就不再 admit、多的在 waiting 排队，B 自动停在"显存能撑住的吞吐顶点"。池子粗算（TP4 × A100 80GB、FP16 权重）：</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>算式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重/卡</td>
+<td>140GB ÷ 4 = 35GB</td>
+</tr>
+<tr>
+<td>KV 池</td>
+<td>4 × (80×0.9 − 35 − 1) ≈ 144GB</td>
+</tr>
+<tr>
+<td>池装 2K-seq 请求</td>
+<td>144GB ÷ 640MB/请求 ≈ <strong>225 个</strong> → B 自动停在 ~225，正落在吞吐顶部区间</td>
+</tr>
+<tr>
+<td>若输出 8K 长 seq</td>
+<td>每请求 KV 2.6GB → 池只装 ~55 个 → B=55，吞吐掉回 ~800 tok/s（长输出离线要更多卡的根源）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>在线对话</th>
+<th>离线批量/数据合成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在乎什么</td>
+<td>TPOT/TTFT（SLO，用户盯着屏幕）</td>
+<td>只看总产出，没人等</td>
+</tr>
+<tr>
+<td>max_num_seqs</td>
+<td><strong>压</strong>在 crossover 前（本例 64~87）</td>
+<td><strong>放开</strong>（≥256，让 KV 池当自然天花板）</td>
+</tr>
+<tr>
+<td>B 停在哪</td>
+<td>地板区内，TPOT 钉 70ms</td>
+<td>吞吐顶点（~128–256），TPOT 多大都认</td>
+</tr>
+<tr>
+<td>chunked prefill</td>
+<td>开——防长 prefill 插队卡爆 decode 步长（保 TPOT）</td>
+<td>无所谓——它保的 decode 步长离线不在乎</td>
+</tr>
+</tbody>
+</table>
+<p><strong>轮3：batch 和 seqlen 是两个独立维度 + 每请求 150G 怎么来的</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>含义</th>
+<th>这套账里影响什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B（batch）</td>
+<td>一次 forward <strong>拼了几条请求</strong></td>
+<td>GEMM FLOPs 总量 ×B、KV 总量 ×B（每请求一份）</td>
+</tr>
+<tr>
+<td>s（seqlen）</td>
+<td><strong>每条请求自己的 token 长度</strong></td>
+<td>每请求的 KV 大小（线性于 s）、attention 计算量（线性于 s）</td>
+</tr>
+</tbody>
+</table>
+<p>一步 decode 的张量形状（两维各占一角）：</p>
+<table>
+<thead>
+<tr>
+<th>张量</th>
+<th>形状</th>
+<th>谁在变</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入 hidden states</td>
+<td>[B, 1, d]</td>
+<td>B 维（每请求只带 1 个新 token）</td>
+</tr>
+<tr>
+<td>KV cache</td>
+<td>[B, s, d]</td>
+<td>B 和 s 都在</td>
+</tr>
+<tr>
+<td>attention score</td>
+<td>[B, heads, 1, s]</td>
+<td>每个新 token 对自己全部 s 个历史</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分工一句话：GEMM（权重乘法）只看 B、attention 只看 s。</strong></p>
+<p><strong>150G 的来源——核心公式：每 token 前向 FLOPs ≈ 2 × 参数量</strong>。一层线性层 \(y = Wx\)：算一个输出分量要做 d_in 次乘法 + d_in 次加法 ≈ 2×d_in 次浮点运算。最小手算例：W 是 [2,3]（6 参数）、x 是 [3]：y₁ = w₁₁x₁+w₁₂x₂+w₁₃x₃ → 3 乘+2 加=5 FLOPs；y₂ 同样 5 → 合计 10 ≈ 2×6=12（业界统一按 2N 估，边界少一次加法忽略）。模型 = 无数矩阵乘堆起来 → <strong>70B × 2 = 140 GFLOPs/token</strong>（150G 的本体，粗数），÷ 312 TFLOPS ≈ 0.45ms ≈ 0.48ms。</p>
+<p>严格拆账（Llama2-70B 结构：80 层、hidden 8192、FFN 28672）——顺带纠原文"MLP 150G"的不精确：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>参数量</th>
+<th>每 token FLOPs（×2）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLP（gate/up/down 三矩阵 8192×28672×3×80 层）</td>
+<td>56.4B</td>
+<td><strong>112.7G</strong></td>
+</tr>
+<tr>
+<td>attention 投影（Q/K/V/O，×80 层）</td>
+<td>12.1B</td>
+<td>24.2G</td>
+</tr>
+<tr>
+<td>lm_head（32K 词表×8192）</td>
+<td>0.26B</td>
+<td>0.5G</td>
+</tr>
+<tr>
+<td><strong>GEMM 合计</strong></td>
+<td>~69B</td>
+<td><strong>~137G ≈ 2×70B=140G</strong></td>
+</tr>
+<tr>
+<td>attention 计算（QK^T+PV，随 s 涨）</td>
+<td>—（不占参数）</td>
+<td>s=2K 时 5.2G</td>
+</tr>
+</tbody>
+</table>
+<p>"MLP 150G"是简写：严格 MLP 只有 112.7G，150G ≈ 全部权重 GEMM（140G）；"attention 5.4G"是<strong>不含权重的 QK^T/PV 计算</strong>——每 token 每 head 对 s 个历史做两次 [1,d]×[d,s] 乘：4×64head×128d×s×80层，s=2000 → 5.24G。"差 28 倍"比的是两个不同性质的东西：前者每 token 固定（只乘 B 涨），后者随 s 涨；s 拉到 ~53K（2.62M×s=140G）时 attention 计算才追平 GEMM——<strong>长序列才轮到 attention 当主的算术根源</strong>。</p>
+<p><strong>轮4：前面整套账是纯 decode 批口径（每请求每步 1 token），prefill/混批要重新记账</strong></p>
+<table>
+<thead>
+<tr>
+<th>批型</th>
+<th>每步 token 数 M</th>
+<th>GEMM FLOPs</th>
+<th>读权重</th>
+<th>定性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纯 decode（⑦ 的账）</td>
+<td>B × 1</td>
+<td>B × 140G</td>
+<td>70ms（摊给 B 个产出）</td>
+<td>bandwidth bound</td>
+</tr>
+<tr>
+<td>纯 prefill（prompt 长 P）</td>
+<td>P（如 2K）</td>
+<td>P × 140G</td>
+<td>70ms（<strong>摊给 P 个 token</strong>）</td>
+<td>compute bound</td>
+</tr>
+<tr>
+<td>混批（chunked prefill）</td>
+<td>B + C（decode 的 B 个 + prefill chunk 的 C 个拼一个 batch）</td>
+<td>(B+C) × 140G</td>
+<td>70ms（摊给 B+C 个）</td>
+<td>看比例</td>
+</tr>
+</tbody>
+</table>
+<p><strong>prefill 手算（P=2000）</strong>：GEMM=2000×140G=280 TFLOPs ÷ 312T ≈ <strong>0.9s</strong>（TTFT≈2Ps/peak 的来源）；attention 平方项=4×64×128×(P²/2)×80 ≈ 5.2T，只占 1.9% 零头；权重 70ms 摊给 2000 token、每 token 只摊 0.035ms——<strong>prefill 天生 compute bound、算力利用率高</strong>。</p>
+<p><strong>混批记账</strong>：vLLM 的 chunked prefill 就是混批——一个 step 把 B 个 decode token 和 C 个 prefill chunk token 在 M 维拼成一个 batch 一起 forward（<code>max_num_batched_tokens</code> 管的就是总预算 M）。每步时间 ≈ max(70ms, (B+C)×0.48ms + KV 账)。手算一例（B=64 decode + C=512 chunk）：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>算式</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一步计算</td>
+<td>(64+512) × 0.48ms</td>
+<td>≈ 276ms（compute 主导）</td>
+</tr>
+<tr>
+<td>其中 decode 贡献</td>
+<td>64 × 0.48</td>
+<td>31ms</td>
+</tr>
+<tr>
+<td>其中 prefill 贡献</td>
+<td>512 × 0.48</td>
+<td>246ms（消化 512 个 prompt token）</td>
+</tr>
+<tr>
+<td>decode 用户这一步的 TPOT</td>
+<td>—</td>
+<td><strong>70ms → 276ms 尖刺</strong>（"prefill 插队拖慢 decode"）</td>
+</tr>
+</tbody>
+</table>
+<p>不切 chunk 的对照：2K prompt 整批塞进来 = 一步 0.9s，所有 decode 用户的下一个 token 全卡 0.9s；切成 512 的块 → 尖刺压到 ~276ms，TTFT 代价是多走几步——<strong>"在线开 chunked prefill 保 TPOT、离线无所谓"的算术本质</strong>。混批为什么赚：纯 decode 的 B=64 一步里计算只占 31/70=<strong>44% 算力利用率</strong>，剩下 56% 时间 GPU 在干等权重从显存搬过来；prefill 的 246ms 计算正好<strong>填进这个空窗</strong>——同一步既出 decode token 又消化 prompt，带宽和算力两头吃满。<strong>decode（bandwidth bound）和 prefill（compute bound）互补混批的根源：两个瓶颈错开，互相填对方的空闲。</strong> decode 的 TPOT 变成"平时 70ms、prefill chunk 来了跳 ~276ms"的锯齿——在线用小 chunk 把锯齿压平，离线随便锯。</p>
+<p><strong>轮5：PD 分离（prefill-decode disaggregation，预填充-解码分离）后 decode 池利用率天然低，管不管？——先纠正指标</strong></p>
+<table>
+<thead>
+<tr>
+<th>池</th>
+<th>瓶颈资源</th>
+<th>正确的 KPI</th>
+<th>天生状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prefill 池</td>
+<td>算力（FLOPS）</td>
+<td>算力利用率</td>
+<td>高（0.9s 里 99% 在算）</td>
+</tr>
+<tr>
+<td>decode 池</td>
+<td><strong>显存带宽</strong>（GB/s）</td>
+<td><strong>带宽利用率</strong></td>
+<td>70ms 里 2TB/s 全速读权重 = <strong>带宽 ~100% 打满</strong></td>
+</tr>
+</tbody>
+</table>
+<p>decode 的 B=64 一步里算力只占 44%，但带宽是 100% 满的——GPU 没闲着，闲的只是 tensor core。这不是调度失败，是任务物理：decode 每 token 的算术强度 = 2 FLOPs/参数 ÷ 2 byte/参数 = <strong>1 FLOP/byte</strong>（B=1 时），而机器平衡点 = 312T ÷ 2TB/s = <strong>156 FLOP/byte</strong>——差 156 倍，decode 永远在带宽墙左侧，<strong>无法靠调度把它变成 compute bound</strong>（"不管算力利用率"是半个正确答案：盯错指标了）。真正提高 decode 产出/带宽比的手段：</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>改什么</th>
+<th>账</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B 拉满 crossover 区间</strong></td>
+<td>一次读权重摊给更多请求（唯一不改模型的路）</td>
+<td>B=1→64：同一趟 140GB 读出 64 倍 token；PD 分离后 decode 没有锯齿，B 能贴到 87 上沿比混批更满</td>
+</tr>
+<tr>
+<td><strong>投机解码</strong>（speculative decoding，小模型草拟/大模型 verify）</td>
+<td>一次读权重<strong>验证 γ 个 token</strong> 而不是出 1 个——人为把算术强度 ×γ</td>
+<td>γ=4、接受率 0.7 → 平均每步接受 ~2.8 token，等效 TPOT 70→25ms、吞吐 ×2.8（EAGLE/Medusa 的卖点）</td>
+</tr>
+<tr>
+<td><strong>量化权重</strong>（INT8/FP8）</td>
+<td>直接缩分母：bytes 变小</td>
+<td>140GB→70GB → 读权重 70→35ms，TPOT 地板砍半（对 bandwidth bound 的 decode 纯赚，FLOPs 不变）</td>
+</tr>
+<tr>
+<td><strong>MTP</strong>（multi-token prediction，多 token 预测，DeepSeek-V3 方案）</td>
+<td>结构上一次 forward 出多 token</td>
+<td>同投机解码逻辑，不用 draft 模型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选卡视角</strong>：既然 decode 池物理上就是带宽墙任务，低成本方案不是"提高算力利用率"而是<strong>买对资源</strong>——prefill 池按 FLOPS/$ 选卡，decode 池按 <strong>$/GB/s</strong> 选卡（HBM 带宽大、TFLOPS 无所谓的卡都行）；算力单元闲着不是浪费，是分工。</p>
 <p><strong>衔接后文</strong>：引擎机制与源码全齐——第7段落到 API 使用面。</p>
 <p><strong>高频追问</strong>：prefix caching 的 hash 冲突怎么办（假命中会算错，不校验、赌 64 位不撞）｜0.9 是全给 KV 吗（不是，KV=0.9×总−权重−激活）｜batch 增大 TPOT 为什么升（随 B 线性涨的读 KV+FLOPs 超过固定读权重 70ms 的 crossover 点）｜延迟和吞吐更关注哪个怎么平衡（调参选点：在线对话停在 crossover 前——max_num_seqs 适中、开 chunked prefill 优先 TTFT/TPOT；离线批量/数据合成拉满 max_num_seqs 优先吞吐）｜链式 hash 怎么滚（H₁→H₂ 逐块滚雪球、命中要求从头全同——中间同开头不同=假前缀不命中）｜20-turn 省多少（395,000 vs 24,500 prefill token≈16×——cached token 折扣的账本根源）｜异步双进程解什么（网络 I/O 与计算互相拖累——GPU forward 仍串行；Queue/ZMQ 传请求与 token）｜24-token 分叉 vLLM vs SGLang 共享范围（块粒度 16/24=67% vs token 级 24/24=100%——8 token 损在块边界）。</p></div></details>
 <details class="seg" id="s85d047"><summary>第7段：vLLM 使用实操：LLM/SamplingParams/服务启动的 API 面<span class="tag tg-vh">特高｜字节/同花顺/硅基流动/快手</span></summary><div class="body"><p><strong>为什么（前因）</strong>：机制与源码学完要落到 Python API——离线批量推理用 LLM 类、在线服务用 OpenAI 兼容端点，参数一一对应前几段机制。</p>
@@ -26982,7 +27381,7 @@ html.docdark{--accent:#4d9fff}
 </tbody>
 </table>
 <p><strong>高频追问</strong>：linear attention 现在是必考吗（不是，第二梯队爬升中，必考仍是 attention/KV cache/FA/GQA/MLA/RoPE）｜校招三问是什么（结合律 O(N²)→O(Nd²)、固定状态替代 KV、混合因 recall 弱 MQAR 30% vs 80%）｜infra 岗侧重什么（state cache 对调度与前缀复用的冲击、kernel 落地）。</p></div></details>
-<footer>由 build-sprint-view.py 于 2026-12-21 从 sprint-review.md 生成 · 修改姿势：改 sprint-parts/partXX.md → merge_parts.py → 本脚本</footer>
+<footer>由 build-sprint-view.py 于 2026-12-22 从 sprint-review.md 生成 · 修改姿势：改 sprint-parts/partXX.md → merge_parts.py → 本脚本</footer>
 </main>
 </div>
 <script>
